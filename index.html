@@ -84,10 +84,31 @@ details.card>summary::after{color:#f97316}
 .power-card.burst{animation:burst .9s ease-out}
 @keyframes burst{0%{transform:scale(1)}25%{transform:scale(1.035);box-shadow:0 0 70px rgba(250,204,21,.95)}60%{transform:scale(.995)}100%{transform:scale(1)}}
 @media(max-width:560px){.power-num{font-size:52px}}
-#gifBg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:-2;pointer-events:none}
-#gifShade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,18,46,.72),rgba(7,18,46,.58) 45%,rgba(7,18,46,.78))}
-body.has-gif .card{background:rgba(255,255,255,.94)}
-body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,.88),rgba(23,37,84,.88) 48%,rgba(124,45,18,.88))}
+#gifBg{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;object-position:center;opacity:1;z-index:-2;pointer-events:none}
+#gifShade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,18,46,.34),rgba(7,18,46,.16) 42%,rgba(7,18,46,.42))}
+/* 毛玻璃：GIF 全屏睇得到，面板半透明，文字白字加陰影保持清晰 */
+.card{background:rgba(13,25,58,.58);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);color:#f4f7ff;border:1px solid rgba(253,186,116,.45);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.card h2,label,.ticket h3,.note h3{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.meta,.progress-label,.status,.empty{color:#dbeafe}
+input,select,textarea{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.42);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+input::placeholder,textarea::placeholder{color:rgba(219,234,254,.78)}
+input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.26);border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.28),0 0 18px rgba(249,115,22,.35)}
+select option{color:#172033;background:#fff}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(10px)}
+.stat.hot{background:linear-gradient(145deg,rgba(249,115,22,.42),rgba(239,68,68,.30))}
+.stat.good{background:linear-gradient(145deg,rgba(37,99,235,.42),rgba(245,158,11,.30))}
+.stat span{color:#e0eaff}.stat b{text-shadow:0 0 14px rgba(249,115,22,.75)}
+.ticket,.note{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(10px)}
+.empty{background:rgba(255,255,255,.10)}
+.chip{background:rgba(249,115,22,.30);color:#fff7ed;border:1px solid rgba(253,186,116,.55);backdrop-filter:blur(8px)}
+.seg button{background:rgba(255,255,255,.16);color:#e0eaff;border:1px solid rgba(255,255,255,.30)}
+.secondary,.actions button{background:rgba(37,99,235,.38);color:#eff6ff;border:1px solid rgba(147,197,253,.55);backdrop-filter:blur(8px)}
+.actions .delete,.danger{background:rgba(239,68,68,.32);color:#fff1f2;border-color:rgba(252,165,165,.55)}
+.warn{background:rgba(245,158,11,.24);color:#fff7ed;border-color:rgba(253,224,71,.55);backdrop-filter:blur(8px)}
+.ai-answer{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.power-card{background:linear-gradient(135deg,rgba(29,78,216,.42),rgba(23,37,84,.38) 48%,rgba(124,45,18,.45));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+body.has-gif .card{background:rgba(10,20,50,.50)}
+body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,.34),rgba(23,37,84,.30) 48%,rgba(124,45,18,.38))}
 .gif-preview{width:100%;max-height:240px;object-fit:cover;border-radius:16px;display:block;margin-top:12px;border:2px solid #fdba74}
 #gifBurst{position:fixed;left:50%;top:46%;width:min(76vw,440px);max-height:62vh;object-fit:contain;transform:translate(-50%,-50%) scale(.55);opacity:0;z-index:30;pointer-events:none;border-radius:24px;box-shadow:0 0 80px rgba(250,204,21,.95),0 24px 70px rgba(0,0,0,.55)}
 #gifBurst.show{animation:gifBurst 1.6s ease-out forwards}
