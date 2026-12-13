@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src https://*.supabase.co http://localhost:11434 http://127.0.0.1:11434 https://*.trycloudflare.com https://*.ts.net https://*.ts.net:*; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<title>IT 工作記錄</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#172033;--muted:#68738a;--line:#e7eaf3;--blue:#2563eb;--cyan:#06b6d4;--green:#16a34a;--amber:#f59e0b;--red:#ef4444;--violet:#7c3aed}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(900px 500px at 15% -10%,#1d4ed8 0,transparent 55%),radial-gradient(800px 450px at 100% 0,#7c3aed 0,transparent 50%),#0b1026}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:780px;margin:auto;padding:18px 14px 42px}
+.hero{color:#fff;padding:8px 4px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.hero h1{margin:0;font-size:34px}.date{opacity:.85;font-weight:700;margin-top:4px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px;font-weight:800}
+.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.card h2{margin:0 0 14px;font-size:21px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:linear-gradient(145deg,#eff6ff,#f5f3ff);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
+.stat.hot{background:linear-gradient(145deg,#fff7ed,#fef2f2)}.stat.good{background:linear-gradient(145deg,#ecfdf5,#eff6ff)}
+.stat b{display:block;font-size:34px;line-height:1}.stat span{display:block;color:var(--muted);font-weight:800;margin-top:7px;font-size:13px}
+.progress{height:14px;background:#e8ecf6;border-radius:999px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .35s}
+.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:13px;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}
+label{font-weight:900;font-size:14px}
+input,select,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:11px 12px;background:#fbfcff;color:var(--ink);font-size:16px;outline:none}
+textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:#eef2ff;color:#3730a3;border-radius:999px;padding:9px 12px;font-weight:850;min-height:40px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{min-height:48px;border-radius:14px;background:#eef1f8;font-weight:900;color:#475569}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}.seg button[data-priority="高"][aria-pressed=true]{background:var(--red)}
+.seg button[data-priority="中"][aria-pressed=true]{background:var(--amber);color:#451a03}.seg button[data-priority="低"][aria-pressed=true]{background:var(--green)}
+.primary{width:100%;min-height:56px;border-radius:16px;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;font-size:19px;font-weight:950;margin-top:14px}
+.secondary{min-height:48px;border-radius:14px;background:#eef2ff;color:#1e40af;font-weight:900;padding:10px 14px}.danger{background:#fef2f2;color:#b91c1c}
+.warn{color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:10px 12px;font-weight:800;margin-top:12px}
+.list{display:flex;flex-direction:column;gap:10px}.ticket,.note{border:2px solid var(--line);border-radius:18px;padding:14px;background:#fbfcff}
+.ticket.done{opacity:.62}.ticket-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ticket h3,.note h3{margin:0;font-size:18px;line-height:1.3;word-break:break-word}.meta{color:var(--muted);font-weight:750;margin-top:5px;word-break:break-word}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pill{border-radius:999px;padding:5px 9px;font-size:12px;font-weight:950;white-space:nowrap}
+.p-high{background:#fee2e2;color:#991b1b}.p-mid{background:#fef3c7;color:#92400e}.p-low{background:#dcfce7;color:#166534}
+.s-pending{background:#e0e7ff;color:#3730a3}.s-doing{background:#ffedd5;color:#9a3412}.s-done{background:#dcfce7;color:#166534}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{min-height:42px;border-radius:12px;padding:8px 12px;font-weight:900;background:#eef2ff;color:#1e40af}
+.actions .finish{background:#dcfce7;color:#166534}.actions .delete{background:#fef2f2;color:#b91c1c}
+.empty{text-align:center;color:var(--muted);font-weight:850;padding:24px 8px;background:#f8fafc;border-radius:16px}
+details.card{padding:0;overflow:hidden}details.card>summary{list-style:none;cursor:pointer;padding:18px;font-size:20px;font-weight:950;display:flex;justify-content:space-between}
+details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:"＋";color:var(--blue)}details.card[open]>summary::after{content:"－"}
+.details-body{padding:0 18px 18px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin-bottom:12px}
+.note pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:11px;line-height:1.45}
+.bar-row{display:grid;grid-template-columns:92px 1fr 42px;gap:10px;align-items:center;margin:11px 0;font-weight:850}
+.bar{height:12px;background:#e8ecf6;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sql{white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;max-height:300px;overflow:auto}
+.ai-answer{white-space:pre-wrap;word-break:break-word;background:#f8fafc;border:2px solid var(--line);border-radius:16px;padding:14px;line-height:1.6;min-height:70px}.ai-preview{max-width:100%;max-height:280px;border-radius:16px;display:block;margin-top:10px}.status{font-weight:850;color:var(--muted);margin-top:10px;min-height:22px}.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#111827;color:#fff;border-radius:999px;padding:13px 18px;font-weight:900;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:560px){.wrap{padding:12px 10px 34px}.hero h1{font-size:30px}.badge{display:none}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:38px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.card{padding:16px}details.card{padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main class="wrap">
+<header class="hero"><div><h1>🛠️ IT 工作記錄</h1><div class="date" id="todayLabel"></div></div><div class="badge">SACCFQHS · TSS</div></header>
+
+<section class="card"><div class="stats">
+<div class="stat hot"><b id="statToday">0</b><span>今日待辦</span></div>
+<div class="stat"><b id="statBacklog">0</b><span>積壓</span></div>
+<div class="stat good"><b id="statDoneToday">0</b><span>今日完成</span></div>
+<div class="stat good"><b id="statDoneWeek">0</b><span>本週完成</span></div></div>
+<div class="progress"><i id="todayProgress"></i></div>
+<div class="progress-label"><span>今日進度</span><span id="todayProgressText">0%</span></div></section>
+
+<section class="card"><h2 id="formTitle">⚡ 快速記錄</h2>
+<div class="grid">
+<div class="field full"><label for="category">工作範疇</label><select id="category"></select></div>
+<div class="field"><label for="room">房間／班級</label><input id="room" maxlength="40" placeholder="3A / 301" autocomplete="off"></div>
+<div class="field"><label for="device">裝置</label><input id="device" maxlength="60" placeholder="電腦／投影機" list="deviceList" autocomplete="off">
+<datalist id="deviceList"><option value="教師電腦"></option><option value="學生電腦"></option><option value="投影機"></option><option value="打印機"></option><option value="網絡"></option><option value="平板"></option><option value="互動屏幕"></option><option value="音響"></option></datalist></div>
+<div class="field full"><label for="issue">問題</label><input id="issue" maxlength="160" placeholder="投影機無畫面" autocomplete="off"></div>
+</div><div class="chips" id="quickChips"></div>
+<div class="grid"><div class="field full"><label>優先級</label><div class="seg" id="prioritySeg">
+<button type="button" data-priority="高" aria-pressed="false">🔴 高</button>
+<button type="button" data-priority="中" aria-pressed="true">🟠 中</button>
+<button type="button" data-priority="低" aria-pressed="false">🟢 低</button></div></div>
+<div class="field"><label for="status">狀態</label><select id="status"><option>待處理</option><option>處理中</option><option>完成</option></select></div>
+<div class="field"><label for="followDate">跟進日期</label><input id="followDate" type="date"></div></div>
+<button class="primary" id="saveTicket" type="button">＋ 記錄工單</button>
+<button class="secondary hidden" id="cancelEdit" type="button" style="width:100%;margin-top:9px">取消編輯</button>
+<div class="warn">⚠️ 唔好記錄學生敏感資料、密碼。</div></section>
+
+<section class="card"><h2>📌 今日待辦</h2><div class="list" id="todayList"></div></section>
+
+<details class="card"><summary>🔎 全部工單</summary><div class="details-body">
+<div class="filters"><input id="search" type="search" maxlength="80" placeholder="搜尋房間、裝置、問題">
+<select id="filterStatus"><option value="">全部狀態</option><option>待處理</option><option>處理中</option><option>完成</option></select>
+<select id="filterCategory"><option value="">全部範疇</option></select>
+<select id="filterPriority"><option value="">全部優先級</option><option>高</option><option>中</option><option>低</option></select></div>
+<div class="list" id="allList"></div></div></details>
+
+<details class="card" id="notesDetails"><summary>⚡ 指令／IP／資產速查</summary><div class="details-body">
+<div class="grid"><div class="field"><label for="noteCat">分類</label><select id="noteCat"></select></div>
+<div class="field"><label for="noteTitle">名稱</label><input id="noteTitle" maxlength="80" placeholder="查 IP" autocomplete="off"></div>
+<div class="field full"><label for="noteBody">內容</label><textarea id="noteBody" maxlength="2000" placeholder="ipconfig /all"></textarea></div></div>
+<button class="primary" id="saveNote" type="button">＋ 加入速查</button>
+<div class="warn">⚠️ 唔好儲存密碼、學生敏感資料。</div><div style="height:14px"></div>
+<input id="noteSearch" type="search" maxlength="80" placeholder="搜尋速查"><div style="height:12px"></div>
+<div class="list" id="noteList"></div></div></details>
+
+<details class="card" id="aiDetails"><summary>🦙 本地 AI 問答</summary><div class="details-body">
+<div class="warn">⚠️ 問題同相片只傳去你設定嘅 Ollama。唔好上載學生敏感資料、密碼、含個人資料截圖；學校電腦管理員理論上可接觸部機。相片會壓縮重新編碼移除 EXIF。</div>
+<div style="height:12px"></div>
+<div class="grid">
+<div class="field full"><label for="aiUrl">Ollama 端點</label><input id="aiUrl" inputmode="url" placeholder="https://itroom.taileeaccb.ts.net" autocomplete="off"></div>
+<div class="field"><label for="aiTextModel">文字模型</label><input id="aiTextModel" maxlength="60" placeholder="qwen2.5vl:7b" autocomplete="off"></div>
+<div class="field"><label for="aiVisionModel">視覺模型</label><input id="aiVisionModel" maxlength="60" placeholder="qwen2.5vl:7b" autocomplete="off"></div>
+</div>
+<div class="btn-row"><button class="secondary" id="aiTest" type="button">測試連線</button><button class="secondary" id="aiSave" type="button">儲存設定</button></div>
+<div class="status" id="aiStatus"></div>
+<div class="field full" style="margin-top:12px"><label for="aiQuestion">問題</label><textarea id="aiQuestion" maxlength="2000" placeholder="例如：投影機無畫面點排查？或者影低錯誤訊息問"></textarea></div>
+<div class="btn-row"><button class="secondary" id="aiCameraBtn" type="button">📷 影相</button><button class="secondary" id="aiGalleryBtn" type="button">🖼️ 相簿</button></div>
+<input class="hidden" id="aiCamera" type="file" accept="image/*" capture="environment">
+<input class="hidden" id="aiGallery" type="file" accept="image/*">
+<img class="ai-preview hidden" id="aiPreview" alt="已選相片預覽">
+<div class="actions"><button id="aiClearImage" class="delete hidden" type="button">移除相片</button></div>
+<button class="primary" id="aiAsk" type="button">🤖 問本地 AI</button>
+<div style="height:12px"></div><div class="ai-answer" id="aiAnswer">回答會喺呢度顯示。</div>
+<div class="actions"><button id="aiCopyAnswer" type="button">📋 複製回答</button><button id="aiSaveAnswer" type="button">＋ 存入速查</button></div>
+</div></details>
+
+<details class="card"><summary>📊 統計</summary><div class="details-body" id="statsBody"></div></details>
+
+<details class="card"><summary>💾 備份／同步</summary><div class="details-body">
+<div class="btn-row"><button class="secondary" id="exportJson" type="button">匯出 JSON</button>
+<button class="secondary" id="exportCsv" type="button">匯出 CSV</button>
+<button class="secondary" id="importBtn" type="button">匯入 JSON</button>
+<button class="secondary danger" id="clearDone" type="button">清除已完成</button></div>
+<input class="hidden" id="importFile" type="file" accept="application/json,.json">
+<div class="status" id="backupStatus"></div>
+<h2 style="margin-top:24px">☁️ Supabase 同步（可選）</h2>
+<div class="grid">
+<div class="field full"><label for="sbUrl">Supabase URL</label><input id="sbUrl" inputmode="url" placeholder="https://xxxx.supabase.co" autocomplete="off"></div>
+<div class="field full"><label for="sbKey">Publishable key</label><input id="sbKey" type="password" placeholder="sb_publishable_…" autocomplete="off"></div>
+<div class="field"><label for="sbEmail">電郵</label><input id="sbEmail" type="email" autocomplete="username"></div>
+<div class="field"><label for="sbPassword">密碼</label><input id="sbPassword" type="password" autocomplete="current-password"></div></div>
+<div class="btn-row"><button class="secondary" id="sbLogin" type="button">登入</button>
+<button class="secondary" id="sbSync" type="button">同步</button></div>
+<div class="status" id="sbStatus">未登入；本機照常用。</div>
+<div class="warn">⚠️ 唔好放入 service_role／secret key。密碼唔會儲存。</div><div style="height:12px"></div>
+<button class="secondary" id="copySql" type="button" style="width:100%">複製建表 SQL</button><div style="height:10px"></div>
+<pre class="sql" id="sqlText"></pre></div></details>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const STORAGE_KEY="itWorkLog.v1";
+const PRIORITIES=["高","中","低"],STATUSES=["待處理","處理中","完成"];
+const CATEGORIES=["AD/M365","Teams/PowerShell","eClass","WebSAMS","iPad MDM","Desk-side/AV網絡","其他"];
+const NOTE_CATS=[...CATEGORIES,"指令","IP","資產"];
+const TEMPLATES={
+"AD/M365":["AD 帳號開通","Azure AD Sync 同步檢查","M365 授權分配","帳號解鎖／重設","權限群組調整"],
+"Teams/PowerShell":["PowerShell 批量開帳號","CSV 匯入檢查","班級科目 Teams 建立","Teams 權限同步","成員名單更新"],
+"eClass":["eClass 後台設定","eClass Parent App 問題","家長帳號綁定","公告／功課平台問題"],
+"WebSAMS":["WebSAMS 資料更新","Crystal Reports 成績表邏輯","成績表列印檢查","報表參數調整"],
+"iPad MDM":["HKT MDM app 部署","eSchoolPad 限制設定","iPad OS 更新","裝置鎖定處理"],
+"Desk-side/AV網絡":["網絡唔通","投影機無畫面","電腦開唔到機","打印機卡紙","活動 AV 支援","課室音響問題"],
+"其他":["軟件安裝","硬件維修跟進"]};
+const SUPABASE_SQL=["create table if not exists public.it_work_items (","  user_id uuid not null,","  id text not null,","  kind text not null check (kind in ('ticket','note')),","  data jsonb not null,","  updated_at timestamptz not null default now(),","  primary key (user_id, id)",");","alter table public.it_work_items enable row level security;","drop policy if exists \"own rows only\" on public.it_work_items;","create policy \"own rows only\" on public.it_work_items","  for all to authenticated","  using (auth.uid() = user_id)","  with check (auth.uid() = user_id);"].join("\n");
+let state=loadState(),selectedPriority="中",editingId=null,sbSession=null;
+function uid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():"id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)}
+function nowIso(){return new Date().toISOString()}
+function pad(n){return String(n).padStart(2,"0")}
+function dateStr(d){const x=d instanceof Date?d:new Date(d);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())}
+function todayStr(){return dateStr(new Date())}
+function isDateStr(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00");return !Number.isNaN(d.getTime())&&dateStr(d)===v}
+function weekRange(){const d=new Date();d.setHours(0,0,0,0);const start=new Date(d);start.setDate(d.getDate()-((d.getDay()+6)%7));const end=new Date(start);end.setDate(start.getDate()+6);return{start:dateStr(start),end:dateStr(end)}}
+function cleanText(v,max){return typeof v==="string"?v.trim().slice(0,max):""}
+function cleanIso(v){if(typeof v!=="string")return null;const d=new Date(v);return Number.isNaN(d.getTime())?null:d.toISOString()}
+function sanitizeTicket(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;const issue=cleanText(raw.issue,160);if(!issue)return null;const status=STATUSES.includes(raw.status)?raw.status:"待處理";const createdAt=cleanIso(raw.createdAt)||nowIso();return{id:cleanText(raw.id,80)||uid(),category:CATEGORIES.includes(raw.category)?raw.category:"其他",room:cleanText(raw.room,40),device:cleanText(raw.device,60),issue,priority:PRIORITIES.includes(raw.priority)?raw.priority:"中",status,followDate:isDateStr(raw.followDate)?raw.followDate:todayStr(),createdAt,updatedAt:cleanIso(raw.updatedAt)||createdAt,completedAt:status==="完成"?(cleanIso(raw.completedAt)||createdAt):null,deleted:raw.deleted===true}}
+function sanitizeNote(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;const title=cleanText(raw.title,80),body=cleanText(raw.body,2000);if(!title||!body)return null;const createdAt=cleanIso(raw.createdAt)||nowIso();return{id:cleanText(raw.id,80)||uid(),cat:NOTE_CATS.includes(raw.cat)?raw.cat:"其他",title,body,createdAt,updatedAt:cleanIso(raw.updatedAt)||createdAt,deleted:raw.deleted===true}}
+function sanitizeState(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))throw new Error("格式錯誤");if(raw.app!==undefined&&raw.app!=="it-work-log")throw new Error("唔係 IT 工作記錄備份");const tr=Array.isArray(raw.tickets)?raw.tickets:[],nr=Array.isArray(raw.notes)?raw.notes:[];if(tr.length>5000||nr.length>2000)throw new Error("紀錄太多");const tickets=[],notes=[],seen=new Set();for(const x of tr){const t=sanitizeTicket(x);if(t&&!seen.has("t:"+t.id)){seen.add("t:"+t.id);tickets.push(t)}}for(const x of nr){const n=sanitizeNote(x);if(n&&!seen.has("n:"+n.id)){seen.add("n:"+n.id);notes.push(n)}}return{tickets,notes}}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?sanitizeState(JSON.parse(raw)):{tickets:[],notes:[]}}catch(e){return{tickets:[],notes:[]}}}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){toast("⚠️ 本機儲存空間不足")}}
+function activeTickets(){return state.tickets.filter(t=>!t.deleted)}
+function activeNotes(){return state.notes.filter(n=>!n.deleted)}
+function priorityWeight(p){return p==="高"?0:p==="中"?1:2}
+function sortTickets(list){return[...list].sort((a,b)=>{const ad=a.status==="完成"?1:0,bd=b.status==="完成"?1:0;if(ad!==bd)return ad-bd;if(priorityWeight(a.priority)!==priorityWeight(b.priority))return priorityWeight(a.priority)-priorityWeight(b.priority);if(a.followDate!==b.followDate)return a.followDate<b.followDate?-1:1;return b.updatedAt.localeCompare(a.updatedAt)})}
+function computeStats(tickets,today){today=today||todayStr();const week=weekRange(),open=tickets.filter(t=>t.status!=="完成"),due=open.filter(t=>t.followDate<=today),doneToday=tickets.filter(t=>t.status==="完成"&&t.completedAt&&dateStr(t.completedAt)===today),doneWeek=tickets.filter(t=>{if(t.status!=="完成"||!t.completedAt)return false;const d=dateStr(t.completedAt);return d>=week.start&&d<=week.end}),denom=due.length+doneToday.length;return{today:due.length,backlog:open.length,doneToday:doneToday.length,doneWeek:doneWeek.length,progress:denom?Math.round(doneToday.length/denom*100):100}}
+function csvCell(v){let s=String(v==null?"":v);if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'}
+function ticketsCsv(tickets){const rows=[["工作範疇","房間／班級","裝置","問題","優先級","狀態","跟進日期","建立時間","完成時間"]];for(const t of sortTickets(tickets))rows.push([t.category,t.room,t.device,t.issue,t.priority,t.status,t.followDate,t.createdAt,t.completedAt||""]);return"\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")}
+function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._timer);toast._timer=setTimeout(()=>t.classList.remove("show"),2200)}
+function priorityClass(p){return p==="高"?"p-high":p==="中"?"p-mid":"p-low"}
+function statusClass(s){return s==="完成"?"s-done":s==="處理中"?"s-doing":"s-pending"}
+function ticketCard(t){const card=el("article","ticket"+(t.status==="完成"?" done":"")),top=el("div","ticket-top"),left=el("div");
+left.appendChild(el("h3","",t.issue));left.appendChild(el("div","meta",[t.category,t.room,t.device,"跟進 "+t.followDate].filter(Boolean).join(" · ")));
+const pills=el("div","pills");pills.append(el("span","pill "+priorityClass(t.priority),t.priority),el("span","pill "+statusClass(t.status),t.status));
+top.append(left,pills);card.appendChild(top);const actions=el("div","actions");
+function btn(label,cls,fn){const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b}
+if(t.status==="待處理")actions.appendChild(btn("▶ 開始","",()=>setStatus(t.id,"處理中")));
+if(t.status!=="完成")actions.appendChild(btn("✓ 完成","finish",()=>setStatus(t.id,"完成")));else actions.appendChild(btn("↩ 重開","",()=>setStatus(t.id,"待處理")));
+actions.append(btn("✏️ 編輯","",()=>startEdit(t.id)),btn("刪除","delete",()=>deleteTicket(t.id)));card.appendChild(actions);return card}
+function renderList(container,tickets,emptyText){container.replaceChildren();if(!tickets.length){container.appendChild(el("div","empty",emptyText));return}for(const t of tickets)container.appendChild(ticketCard(t))}
+function renderStats(){const tickets=activeTickets(),s=computeStats(tickets);
+document.getElementById("statToday").textContent=s.today;document.getElementById("statBacklog").textContent=s.backlog;
+document.getElementById("statDoneToday").textContent=s.doneToday;document.getElementById("statDoneWeek").textContent=s.doneWeek;
+document.getElementById("todayProgress").style.width=s.progress+"%";document.getElementById("todayProgressText").textContent=s.progress+"%";
+const body=document.getElementById("statsBody");body.replaceChildren();
+const groups=[["待處理",tickets.filter(t=>t.status==="待處理").length],["處理中",tickets.filter(t=>t.status==="處理中").length],["完成",tickets.filter(t=>t.status==="完成").length],["高優先",tickets.filter(t=>t.status!=="完成"&&t.priority==="高").length],["逾期",tickets.filter(t=>t.status!=="完成"&&t.followDate<todayStr()).length]];
+const max=Math.max(1,...groups.map(g=>g[1]));
+for(const[label,count]of groups){const row=el("div","bar-row");row.appendChild(el("span","",label));const bar=el("div","bar"),fill=el("i");fill.style.width=Math.round(count/max*100)+"%";bar.appendChild(fill);row.append(bar,el("span","",String(count)));body.appendChild(row)}
+body.appendChild(el("h2","","按工作範疇"));
+const catGroups=CATEGORIES.map(c=>[c,tickets.filter(t=>t.category===c).length]).filter(g=>g[1]>0);
+const catMax=Math.max(1,...catGroups.map(g=>g[1]));
+if(!catGroups.length)body.appendChild(el("div","empty","未有工單"));
+for(const[label,count]of catGroups){const row=el("div","bar-row");row.appendChild(el("span","",label));const bar=el("div","bar"),fill=el("i");fill.style.width=Math.round(count/catMax*100)+"%";bar.appendChild(fill);row.append(bar,el("span","",String(count)));body.appendChild(row)}}
+function renderTickets(){const tickets=activeTickets(),today=todayStr();
+renderList(document.getElementById("todayList"),sortTickets(tickets.filter(t=>t.status!=="完成"&&t.followDate<=today)),"🎉 今日清晒");
+const q=document.getElementById("search").value.trim().toLowerCase(),fs=document.getElementById("filterStatus").value,fp=document.getElementById("filterPriority").value,fc=document.getElementById("filterCategory").value;
+renderList(document.getElementById("allList"),sortTickets(tickets.filter(t=>(!fs||t.status===fs)&&(!fp||t.priority===fp)&&(!fc||t.category===fc)&&(!q||(t.category+" "+t.room+" "+t.device+" "+t.issue).toLowerCase().includes(q)))),"冇工單")}
+function renderNotes(){const q=document.getElementById("noteSearch").value.trim().toLowerCase();
+const notes=activeNotes().filter(n=>!q||(n.cat+" "+n.title+" "+n.body).toLowerCase().includes(q)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+const list=document.getElementById("noteList");list.replaceChildren();
+if(!notes.length){list.appendChild(el("div","empty","未有速查"));return}
+for(const n of notes){const card=el("article","note");card.append(el("h3","",n.cat+" · "+n.title),el("pre","",n.body));
+const actions=el("div","actions"),copy=el("button","","📋 複製"),del=el("button","delete","刪除");copy.type=del.type="button";
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(n.body);toast("已複製")}catch(e){toast("複製失敗，請長按選取")}});
+del.addEventListener("click",()=>{if(!confirm("刪除呢項速查？"))return;n.deleted=true;n.updatedAt=nowIso();saveState();renderNotes();toast("已刪除")});
+actions.append(copy,del);card.appendChild(actions);list.appendChild(card)}}
+function render(){renderStats();renderTickets();renderNotes()}
+function setPriority(p){selectedPriority=p;document.querySelectorAll("#prioritySeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.priority===p?"true":"false"))}
+function resetForm(){editingId=null;document.getElementById("category").value="Desk-side/AV網絡";renderTemplates();document.getElementById("room").value="";document.getElementById("device").value="";document.getElementById("issue").value="";
+document.getElementById("status").value="待處理";document.getElementById("followDate").value=todayStr();setPriority("中");
+document.getElementById("formTitle").textContent="⚡ 快速記錄";document.getElementById("saveTicket").textContent="＋ 記錄工單";
+document.getElementById("cancelEdit").classList.add("hidden")}
+function saveTicket(){const issue=cleanText(document.getElementById("issue").value,160);
+if(!issue){toast("請填問題");document.getElementById("issue").focus();return}
+const status=document.getElementById("status").value,followDate=document.getElementById("followDate").value;
+const data={category:CATEGORIES.includes(document.getElementById("category").value)?document.getElementById("category").value:"其他",room:cleanText(document.getElementById("room").value,40),device:cleanText(document.getElementById("device").value,60),issue,priority:selectedPriority,status:STATUSES.includes(status)?status:"待處理",followDate:isDateStr(followDate)?followDate:todayStr()};
+if(editingId){const t=state.tickets.find(x=>x.id===editingId&&!x.deleted);if(!t){resetForm();render();return}
+Object.assign(t,data);t.updatedAt=nowIso();t.completedAt=t.status==="完成"?(t.completedAt||t.updatedAt):null;toast("已儲存修改")}
+else{const ts=nowIso();state.tickets.push({id:uid(),...data,createdAt:ts,updatedAt:ts,completedAt:data.status==="完成"?ts:null,deleted:false});toast("✅ 已記錄")}
+saveState();resetForm();render()}
+function startEdit(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;editingId=id;
+document.getElementById("category").value=t.category;renderTemplates();document.getElementById("room").value=t.room;document.getElementById("device").value=t.device;document.getElementById("issue").value=t.issue;
+document.getElementById("status").value=t.status;document.getElementById("followDate").value=t.followDate;setPriority(t.priority);
+document.getElementById("formTitle").textContent="✏️ 編輯工單";document.getElementById("saveTicket").textContent="儲存修改";
+document.getElementById("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function setStatus(id,status){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;t.status=status;t.updatedAt=nowIso();t.completedAt=status==="完成"?t.updatedAt:null;saveState();render();toast(status==="完成"?"🎉 完成一單":"已更新")}
+function deleteTicket(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t||!confirm("刪除呢張工單？"))return;t.deleted=true;t.updatedAt=nowIso();if(editingId===id)resetForm();saveState();render();toast("已刪除")}
+function saveNote(){const title=cleanText(document.getElementById("noteTitle").value,80),body=cleanText(document.getElementById("noteBody").value,2000);
+if(!title||!body){toast("請填名稱同內容");return}const ts=nowIso();
+state.notes.push({id:uid(),cat:NOTE_CATS.includes(document.getElementById("noteCat").value)?document.getElementById("noteCat").value:"其他",title,body,createdAt:ts,updatedAt:ts,deleted:false});
+document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";saveState();renderNotes();toast("✅ 已加入速查")}
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function importJson(file){if(!file)return;if(file.size>5*1024*1024){toast("檔案太大（上限 5MB）");return}
+let parsed;try{parsed=JSON.parse(await file.text())}catch(e){toast("JSON 格式錯誤");return}
+let next;try{next=sanitizeState(parsed)}catch(e){toast(e.message||"匯入格式錯誤");return}
+if(!confirm("匯入會取代現有本機紀錄，繼續？"))return;state=next;saveState();resetForm();render();
+document.getElementById("backupStatus").textContent="已匯入 "+activeTickets().length+" 張工單、"+activeNotes().length+" 項速查。";toast("✅ 匯入完成")}
+function validSupabaseUrl(v){return/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(String(v||"").trim())}
+function validPublishableKey(v){const key=String(v||"").trim();if(key.startsWith("sb_publishable_"))return key.length>20;if(key.startsWith("sb_secret_"))return false;
+const parts=key.split(".");if(parts.length!==3)return false;try{let b64=parts[1].replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";return JSON.parse(atob(b64)).role==="anon"}catch(e){return false}}
+function sbConfig(){const url=document.getElementById("sbUrl").value.trim().replace(/\/$/,""),key=document.getElementById("sbKey").value.trim();
+if(!validSupabaseUrl(url))throw new Error("Supabase URL 格式錯誤");if(!validPublishableKey(key))throw new Error("只接受 publishable／anon key");return{url,key}}
+async function sbFetch(path,options){const{url,key}=sbConfig();
+const headers={"apikey":key,"Content-Type":"application/json",...(sbSession?{"Authorization":"Bearer "+sbSession.accessToken}:{}),...((options&&options.headers)||{})};
+const res=await fetch(url+path,{...options,headers,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});
+if(!res.ok){let msg="HTTP "+res.status;try{const d=await res.json();msg=cleanText(d.msg||d.message||d.error_description||d.error,160)||msg}catch(e){}throw new Error(msg)}
+return res.status===204?null:res.json()}
+async function sbLogin(){const status=document.getElementById("sbStatus");try{
+const email=document.getElementById("sbEmail").value.trim(),password=document.getElementById("sbPassword").value;
+if(!email||!password)throw new Error("請填電郵同密碼");
+const data=await sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});
+document.getElementById("sbPassword").value="";
+if(!data||!data.access_token||!data.user||!data.user.id)throw new Error("登入回應錯誤");
+sbSession={accessToken:data.access_token,userId:data.user.id};status.textContent="已登入，可以同步。";toast("✅ 已登入")}
+catch(e){document.getElementById("sbPassword").value="";status.textContent="登入失敗："+e.message}}
+function mergeItems(local,remote,sanitize){const map=new Map();for(const x of local)map.set(x.id,x);
+for(const raw of remote){const item=sanitize(raw);if(!item)continue;const old=map.get(item.id);if(!old||item.updatedAt>old.updatedAt)map.set(item.id,item)}return[...map.values()]}
+async function sbSync(){const status=document.getElementById("sbStatus");try{
+if(!sbSession)throw new Error("請先登入");status.textContent="同步中…";
+const rows=await sbFetch("/rest/v1/it_work_items?select=id,kind,data,updated_at&limit=5000",{method:"GET"});
+if(!Array.isArray(rows))throw new Error("同步回應錯誤");
+state.tickets=mergeItems(state.tickets,rows.filter(r=>r&&r.kind==="ticket").map(r=>r.data),sanitizeTicket);
+state.notes=mergeItems(state.notes,rows.filter(r=>r&&r.kind==="note").map(r=>r.data),sanitizeNote);
+const payload=[...state.tickets.map(t=>({user_id:sbSession.userId,id:t.id,kind:"ticket",data:t,updated_at:t.updatedAt})),...state.notes.map(n=>({user_id:sbSession.userId,id:n.id,kind:"note",data:n,updated_at:n.updatedAt}))];
+if(payload.length)await sbFetch("/rest/v1/it_work_items?on_conflict=user_id,id",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(payload)});
+saveState();render();status.textContent="同步完成："+activeTickets().length+" 張工單、"+activeNotes().length+" 項速查。";toast("☁️ 同步完成")}
+catch(e){status.textContent="同步失敗："+e.message}}
+
+const AI_KEYS={url:"itWorkLog.ollamaUrl",textModel:"itWorkLog.ollamaTextModel",visionModel:"itWorkLog.ollamaVisionModel"};
+const AI_URL_ERROR="安全限制：端點僅支援 localhost、127.0.0.1、https://*.trycloudflare.com 或 Tailscale https://*.ts.net（唔接受 http://*.ts.net，請用 tailscale serve 開 HTTPS）";
+let aiImageDataUrl="",aiBusy=false;
+function isAllowedOllamaUrl(raw){try{const u=new URL(String(raw||"").trim());if(u.username||u.password)return false;
+if(u.protocol==="http:"&&(u.hostname==="localhost"||u.hostname==="127.0.0.1"))return true;
+if(u.protocol!=="https:")return false;const label="[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
+return new RegExp("^"+label+"(?:\\."+label+")*\\.(?:trycloudflare\\.com|ts\\.net)$").test(u.hostname)}catch(e){return false}}
+function normalizeOllamaBase(raw){return String(raw||"").trim().replace(/\/+$/,"").replace(/\/v1\/chat\/completions$/,"").replace(/\/v1$/,"")}
+function validModelName(v){return /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,59}$/.test(String(v||"").trim())}
+function aiCfgFromInputs(){const url=document.getElementById("aiUrl").value.trim()||"https://itroom.taileeaccb.ts.net";
+const textModel=document.getElementById("aiTextModel").value.trim()||"qwen2.5vl:7b";
+const visionModel=document.getElementById("aiVisionModel").value.trim()||"qwen2.5vl:7b";
+if(!isAllowedOllamaUrl(url))throw new Error(AI_URL_ERROR);
+if(!validModelName(textModel)||!validModelName(visionModel))throw new Error("模型名稱格式唔正確");
+return{url,textModel,visionModel}}
+function loadAiCfg(){let url="https://itroom.taileeaccb.ts.net",textModel="qwen2.5vl:7b",visionModel="qwen2.5vl:7b";
+try{const u=(localStorage.getItem(AI_KEYS.url)||"").trim();if(isAllowedOllamaUrl(u))url=u;
+const t=(localStorage.getItem(AI_KEYS.textModel)||"").trim();if(validModelName(t))textModel=t;
+const v=(localStorage.getItem(AI_KEYS.visionModel)||"").trim();if(validModelName(v))visionModel=v}catch(e){}
+document.getElementById("aiUrl").value=url;document.getElementById("aiTextModel").value=textModel;document.getElementById("aiVisionModel").value=visionModel}
+function saveAiCfg(){const status=document.getElementById("aiStatus");try{const cfg=aiCfgFromInputs();const host=new URL(cfg.url).hostname;
+if((host.endsWith(".ts.net")||host.endsWith(".trycloudflare.com"))&&!confirm("之後問題同相片會傳去 "+host+"。確認呢個係你自己嘅 Ollama 端點？"))return;
+localStorage.setItem(AI_KEYS.url,cfg.url);localStorage.setItem(AI_KEYS.textModel,cfg.textModel);localStorage.setItem(AI_KEYS.visionModel,cfg.visionModel);
+status.textContent="✅ 已儲存本地 AI 設定（"+host+"）";toast("✅ 已儲存")}catch(e){status.textContent="❌ "+e.message}}
+async function aiFetch(url,options,ms){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),ms||90000);
+try{return await fetch(url,{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",...options,signal:ctrl.signal})}
+catch(e){if(e&&e.name==="AbortError")throw new Error("AI 回應逾時，請稍後再試或換模型");throw e}finally{clearTimeout(timer)}}
+function aiConnectionHint(raw){try{if(new URL(raw).hostname.endsWith(".ts.net"))return "無法連線至 Tailscale Ollama。請確認手機同電腦都連住 Tailscale、電腦已執行 tailscale serve --bg 11434、Ollama 已設定 OLLAMA_ORIGINS 收窄到你網站網域並重開。"}catch(e){}
+return "無法連線至本地 Ollama。請確認 Ollama 已開、OLLAMA_ORIGINS 已收窄到你網站網域並重開；手機用 Tailscale https://*.ts.net 端點。"}
+async function testAi(){const status=document.getElementById("aiStatus");try{const cfg=aiCfgFromInputs();status.textContent="⏳ 測試連線中…";
+const res=await aiFetch(normalizeOllamaBase(cfg.url)+"/api/tags",{method:"GET"},10000);
+if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json().catch(()=>({}));
+const models=Array.isArray(data.models)?data.models.map(m=>cleanText(m&&m.name,80)).filter(Boolean):[];
+const missing=[cfg.textModel,cfg.visionModel].filter((m,i,a)=>a.indexOf(m)===i&&!models.some(x=>x===m||x.startsWith(m+":")));
+status.textContent=missing.length?"⚠️ 已連上 Ollama，但未找到模型："+missing.join("、")+"（現有："+(models.join(", ")||"無")+"）":"✅ 連線成功，文字同視覺模型都可用。"}
+catch(e){status.textContent="❌ "+(e.message===AI_URL_ERROR?e.message:aiConnectionHint(document.getElementById("aiUrl").value))}}
+function clearAiImage(){aiImageDataUrl="";const img=document.getElementById("aiPreview");img.removeAttribute("src");img.classList.add("hidden");
+document.getElementById("aiClearImage").classList.add("hidden")}
+function compressAiImage(file){return new Promise((resolve,reject)=>{
+if(!file||!/^image\//.test(file.type||""))return reject(new Error("只接受圖片檔案"));
+if(file.size>15*1024*1024)return reject(new Error("圖片太大（上限 15MB）"));
+const reader=new FileReader();reader.onerror=()=>reject(new Error("讀取圖片失敗"));
+reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("無效圖片格式"));
+img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;
+if(!w||!h||w*h>40000000)return reject(new Error("圖片尺寸過大"));
+const max=1280;if(w>max||h>max){const scale=max/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale)}
+const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+canvas.getContext("2d").drawImage(img,0,0,w,h);resolve(canvas.toDataURL("image/jpeg",0.82))};
+img.src=reader.result};reader.readAsDataURL(file)})}
+async function pickAiImage(file){if(!file)return;const status=document.getElementById("aiStatus");
+try{aiImageDataUrl=await compressAiImage(file);const img=document.getElementById("aiPreview");
+img.src=aiImageDataUrl;img.classList.remove("hidden");document.getElementById("aiClearImage").classList.remove("hidden");
+status.textContent="✅ 相片已壓縮並移除 EXIF，可連問題一齊問。"}catch(e){clearAiImage();status.textContent="❌ "+e.message}}
+async function askAi(){if(aiBusy)return;const status=document.getElementById("aiStatus"),answer=document.getElementById("aiAnswer");
+const question=cleanText(document.getElementById("aiQuestion").value,2000);
+if(!question&&!aiImageDataUrl){toast("請輸入問題或揀相片");return}
+let cfg;try{cfg=aiCfgFromInputs()}catch(e){status.textContent="❌ "+e.message;return}
+aiBusy=true;document.getElementById("aiAsk").disabled=true;status.textContent="⏳ 本地 AI 思考中…";answer.textContent="思考中…";
+const model=aiImageDataUrl?cfg.visionModel:cfg.textModel;
+const system="你係學校 TSS IT 支援助手，工作範疇包括 AD/Azure AD Sync、Microsoft 365/Teams、PowerShell CSV 批量帳號、eClass、WebSAMS Crystal Reports、iPad MDM、desk-side AV/網絡。用繁體中文簡潔回答，俾排查步驟同指令；唔肯定就講明要核實；唔好要求提供密碼或學生敏感資料。";
+const userContent=aiImageDataUrl?[{type:"text",text:question||"請睇相片入面嘅錯誤或裝置狀態，講出問題同排查步驟。"},{type:"image_url",image_url:{url:aiImageDataUrl}}]:(question);
+try{const res=await aiFetch(normalizeOllamaBase(cfg.url)+"/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({model,temperature:0.2,messages:[{role:"system",content:system},{role:"user",content:userContent}]})},90000);
+const payload=await res.json().catch(()=>({}));
+if(!res.ok)throw new Error(cleanText(payload&&payload.error&&payload.error.message,200)||("Ollama 錯誤 ("+res.status+")，請確認已下載模型 "+model));
+const text=cleanText(payload&&payload.choices&&payload.choices[0]&&payload.choices[0].message&&payload.choices[0].message.content,20000);
+if(!text)throw new Error("模型冇回傳內容");
+answer.textContent=text;status.textContent="✅ 回答完成（本地 Ollama · "+model+"）"}
+catch(e){answer.textContent="回答失敗。";status.textContent="❌ "+(e.message&&e.message.includes("逾時")?e.message:(e.message&&e.message.startsWith("Ollama")?e.message:aiConnectionHint(cfg.url)))}
+finally{aiBusy=false;document.getElementById("aiAsk").disabled=false}}
+function renderTemplates(){const cat=document.getElementById("category").value,chips=document.getElementById("quickChips");chips.replaceChildren();
+for(const issue of (TEMPLATES[cat]||[])){const b=el("button","chip",issue);b.type="button";b.addEventListener("click",()=>{document.getElementById("issue").value=issue;document.getElementById("room").focus()});chips.appendChild(b)}}
+function fillSelect(id,values){const sel=document.getElementById(id);for(const v of values){const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o)}}
+function init(){fillSelect("category",CATEGORIES);fillSelect("filterCategory",CATEGORIES);fillSelect("noteCat",NOTE_CATS);
+document.getElementById("category").addEventListener("change",renderTemplates);document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("zh-HK",{month:"long",day:"numeric",weekday:"long"});
+document.getElementById("sqlText").textContent=SUPABASE_SQL;document.querySelectorAll("#prioritySeg button").forEach(b=>b.addEventListener("click",()=>setPriority(b.dataset.priority)));
+document.getElementById("saveTicket").addEventListener("click",saveTicket);
+document.getElementById("cancelEdit").addEventListener("click",resetForm);
+document.getElementById("issue").addEventListener("keydown",e=>{if(e.key==="Enter")saveTicket()});
+["search","filterStatus","filterPriority","filterCategory"].forEach(id=>{document.getElementById(id).addEventListener("input",renderTickets);document.getElementById(id).addEventListener("change",renderTickets)});
+document.getElementById("saveNote").addEventListener("click",saveNote);
+document.getElementById("noteSearch").addEventListener("input",renderNotes);
+document.getElementById("exportJson").addEventListener("click",()=>{download("it-work-log-"+todayStr()+".json",JSON.stringify({app:"it-work-log",version:1,exportedAt:nowIso(),tickets:state.tickets,notes:state.notes},null,2),"application/json");document.getElementById("backupStatus").textContent="JSON 已匯出。"});
+document.getElementById("exportCsv").addEventListener("click",()=>{download("it-work-log-"+todayStr()+".csv",ticketsCsv(activeTickets()),"text/csv;charset=utf-8");document.getElementById("backupStatus").textContent="CSV 已匯出。"});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",e=>{importJson(e.target.files[0]);e.target.value=""});
+document.getElementById("clearDone").addEventListener("click",()=>{const done=activeTickets().filter(t=>t.status==="完成");
+if(!done.length){toast("冇已完成工單");return}if(!confirm("清除 "+done.length+" 張已完成工單？"))return;
+const ts=nowIso();done.forEach(t=>{t.deleted=true;t.updatedAt=ts});saveState();render();toast("已清除")});
+document.getElementById("copySql").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(SUPABASE_SQL);toast("SQL 已複製")}catch(e){toast("複製失敗，請手動選取")}});
+document.getElementById("sbLogin").addEventListener("click",sbLogin);
+document.getElementById("sbSync").addEventListener("click",sbSync);
+loadAiCfg();
+document.getElementById("aiSave").addEventListener("click",saveAiCfg);
+document.getElementById("aiTest").addEventListener("click",testAi);
+document.getElementById("aiAsk").addEventListener("click",askAi);
+document.getElementById("aiCameraBtn").addEventListener("click",()=>document.getElementById("aiCamera").click());
+document.getElementById("aiGalleryBtn").addEventListener("click",()=>document.getElementById("aiGallery").click());
+document.getElementById("aiCamera").addEventListener("change",e=>{pickAiImage(e.target.files[0]);e.target.value=""});
+document.getElementById("aiGallery").addEventListener("change",e=>{pickAiImage(e.target.files[0]);e.target.value=""});
+document.getElementById("aiClearImage").addEventListener("click",clearAiImage);
+document.getElementById("aiDetails").addEventListener("toggle",e=>{if(!e.target.open)clearAiImage()});
+document.getElementById("aiCopyAnswer").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("aiAnswer").textContent);toast("已複製回答")}catch(e){toast("複製失敗，請長按選取")}});
+document.getElementById("aiSaveAnswer").addEventListener("click",()=>{const body=cleanText(document.getElementById("aiAnswer").textContent,2000);
+if(!body||body==="回答會喺呢度顯示。"||body==="思考中…"||body==="回答失敗。"){toast("未有回答可存");return}
+const q=cleanText(document.getElementById("aiQuestion").value,80)||"本地 AI 回答";const ts=nowIso();
+state.notes.push({id:uid(),cat:"指令",title:q,body,createdAt:ts,updatedAt:ts,deleted:false});saveState();renderNotes();toast("✅ 已存入速查")});
+resetForm();render()}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",init);
+</script></body></html>
