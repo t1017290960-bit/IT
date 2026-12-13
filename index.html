@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-HK"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172554">
+<meta name="theme-color" content="#1e3a8a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src https://*.supabase.co http://localhost:11434 http://127.0.0.1:11434 https://*.trycloudflare.com https://*.ts.net https://*.ts.net:*; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
-<title>IT 工作記錄</title>
+<title>IT 工作記錄・戰鬥力修煉</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#172033;--muted:#68738a;--line:#e7eaf3;--blue:#2563eb;--cyan:#06b6d4;--green:#16a34a;--amber:#f59e0b;--red:#ef4444;--violet:#7c3aed}
@@ -54,10 +54,59 @@ details.card>summary::-webkit-details-marker{display:none}details.card>summary::
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#111827;color:#fff;border-radius:999px;padding:13px 18px;font-weight:900;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:560px){.wrap{padding:12px 10px 34px}.hero h1{font-size:30px}.badge{display:none}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:38px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.card{padding:16px}details.card{padding:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 原創熱血能量風：橙藍配色、CSS 氣場光環同粒子，唔用任何官方素材 */
+body{background:radial-gradient(700px 420px at 50% -8%,rgba(249,115,22,.55),transparent 60%),radial-gradient(900px 520px at 12% 0,rgba(37,99,235,.75),transparent 55%),radial-gradient(800px 460px at 100% 12%,rgba(245,158,11,.35),transparent 50%),linear-gradient(180deg,#0b1e4b,#07122e 55%,#0b1026);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 22%,#fde68a 50%,transparent 51%),radial-gradient(2px 2px at 82% 16%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 68% 38%,#fdba74 50%,transparent 51%),radial-gradient(2px 2px at 28% 64%,#93c5fd 50%,transparent 51%),radial-gradient(2px 2px at 92% 72%,#fde68a 50%,transparent 51%),radial-gradient(3px 3px at 8% 84%,#fdba74 50%,transparent 51%);animation:particles 7s ease-in-out infinite alternate}
+@keyframes particles{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+.hero h1{text-shadow:0 0 18px rgba(249,115,22,.85),0 3px 0 #7c2d12;letter-spacing:.02em}
+.badge{background:linear-gradient(90deg,#f97316,#f59e0b);color:#fff;border-color:#fdba74;box-shadow:0 0 18px rgba(249,115,22,.65)}
+.card{border:2px solid rgba(253,186,116,.55);box-shadow:0 18px 45px rgba(0,0,0,.35),0 0 0 1px rgba(37,99,235,.15)}
+.power-card{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1d4ed8 0%,#172554 48%,#7c2d12 100%);border-color:#fb923c}
+.power-card::before{content:"";position:absolute;inset:-45% -10%;background:conic-gradient(from 0deg,transparent 0 12deg,rgba(253,224,71,.20) 14deg 20deg,transparent 22deg 42deg,rgba(249,115,22,.28) 44deg 52deg,transparent 54deg 84deg,rgba(253,224,71,.18) 86deg 94deg,transparent 96deg 360deg);animation:auraSpin 14s linear infinite;pointer-events:none}
+.power-card::after{content:"";position:absolute;left:50%;bottom:-90px;width:300px;height:220px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(254,240,138,.95),rgba(249,115,22,.65) 42%,transparent 70%);filter:blur(8px);animation:auraPulse 1.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes auraSpin{to{transform:rotate(360deg)}}
+@keyframes auraPulse{from{opacity:.55;transform:translateX(-50%) scale(.92)}to{opacity:1;transform:translateX(-50%) scale(1.08)}}
+.power-inner{position:relative;z-index:1;text-align:center}
+.power-label{font-weight:950;letter-spacing:.28em;color:#fde68a;text-shadow:0 0 12px rgba(245,158,11,.9)}
+.power-num{font-size:64px;line-height:1.05;font-weight:1000;color:#fff;text-shadow:0 0 8px #fde047,0 0 26px #f97316,0 4px 0 #7c2d12;font-variant-numeric:tabular-nums}
+.power-stage{display:inline-block;margin-top:6px;background:linear-gradient(90deg,#f97316,#facc15);color:#431407;border-radius:999px;padding:7px 16px;font-weight:1000;box-shadow:0 0 20px rgba(250,204,21,.75)}
+.power-next{margin-top:10px;font-weight:850;color:#dbeafe}
+.energy{height:18px;background:rgba(15,23,42,.75);border:2px solid rgba(253,186,116,.7);border-radius:999px;overflow:hidden;margin-top:14px;box-shadow:inset 0 0 12px #000}
+.energy i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#06b6d4,#facc15,#f97316,#ef4444);background-size:200% 100%;animation:energyFlow 1.6s linear infinite;transition:width .5s;box-shadow:0 0 18px rgba(249,115,22,.9)}
+@keyframes energyFlow{to{background-position:200% 0}}
+.progress{height:18px;background:#172554;border:2px solid #fdba74}
+.progress i{background:linear-gradient(90deg,#2563eb,#06b6d4,#facc15,#f97316);background-size:200% 100%;animation:energyFlow 1.6s linear infinite;box-shadow:0 0 16px rgba(249,115,22,.85)}
+.stat{border-color:#bfdbfe}.stat.hot{background:linear-gradient(145deg,#ffedd5,#fee2e2)}.stat.good{background:linear-gradient(145deg,#dbeafe,#fef3c7)}
+.chip{background:#ffedd5;color:#9a3412}.primary{background:linear-gradient(90deg,#2563eb,#f97316,#f59e0b);box-shadow:0 10px 24px rgba(249,115,22,.35)}
+.secondary{background:#dbeafe;color:#1e40af}.actions .finish{background:linear-gradient(90deg,#f97316,#facc15);color:#431407}
+details.card>summary::after{color:#f97316}
+.power-card.burst{animation:burst .9s ease-out}
+@keyframes burst{0%{transform:scale(1)}25%{transform:scale(1.035);box-shadow:0 0 70px rgba(250,204,21,.95)}60%{transform:scale(.995)}100%{transform:scale(1)}}
+@media(max-width:560px){.power-num{font-size:52px}}
+#gifBg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:-2;pointer-events:none}
+#gifShade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,18,46,.72),rgba(7,18,46,.58) 45%,rgba(7,18,46,.78))}
+body.has-gif .card{background:rgba(255,255,255,.94)}
+body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,.88),rgba(23,37,84,.88) 48%,rgba(124,45,18,.88))}
+.gif-preview{width:100%;max-height:240px;object-fit:cover;border-radius:16px;display:block;margin-top:12px;border:2px solid #fdba74}
+#gifBurst{position:fixed;left:50%;top:46%;width:min(76vw,440px);max-height:62vh;object-fit:contain;transform:translate(-50%,-50%) scale(.55);opacity:0;z-index:30;pointer-events:none;border-radius:24px;box-shadow:0 0 80px rgba(250,204,21,.95),0 24px 70px rgba(0,0,0,.55)}
+#gifBurst.show{animation:gifBurst 1.6s ease-out forwards}
+@keyframes gifBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-2deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(1deg)}35%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-54%) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
+<img id="gifBg" class="hidden" alt="">
+<div id="gifShade" class="hidden"></div>
+<img id="gifBurst" class="hidden" alt="">
 <main class="wrap">
-<header class="hero"><div><h1>🛠️ IT 工作記錄</h1><div class="date" id="todayLabel"></div></div><div class="badge">SACCFQHS · TSS</div></header>
+<header class="hero"><div><h1>🔥 IT 工作記錄</h1><div class="date" id="todayLabel"></div></div><div class="badge">SACCFQHS · TSS</div></header>
+
+<section class="card power-card" id="powerCard"><div class="power-inner">
+<div class="power-label">⚡ 戰鬥力 ⚡</div>
+<div class="power-num" id="powerNum">1,000</div>
+<div class="power-stage" id="powerStage">修煉中</div>
+<div class="energy"><i id="powerEnergy"></i></div>
+<div class="power-next" id="powerNext"></div>
+</div></section>
 
 <section class="card"><div class="stats">
 <div class="stat hot"><b id="statToday">0</b><span>今日待辦</span></div>
@@ -65,7 +114,7 @@ details.card>summary::-webkit-details-marker{display:none}details.card>summary::
 <div class="stat good"><b id="statDoneToday">0</b><span>今日完成</span></div>
 <div class="stat good"><b id="statDoneWeek">0</b><span>本週完成</span></div></div>
 <div class="progress"><i id="todayProgress"></i></div>
-<div class="progress-label"><span>今日進度</span><span id="todayProgressText">0%</span></div></section>
+<div class="progress-label"><span>🔥 今日能量</span><span id="todayProgressText">0%</span></div></section>
 
 <section class="card"><h2 id="formTitle">⚡ 快速記錄</h2>
 <div class="grid">
@@ -122,6 +171,14 @@ details.card>summary::-webkit-details-marker{display:none}details.card>summary::
 <button class="primary" id="aiAsk" type="button">🤖 問本地 AI</button>
 <div style="height:12px"></div><div class="ai-answer" id="aiAnswer">回答會喺呢度顯示。</div>
 <div class="actions"><button id="aiCopyAnswer" type="button">📋 複製回答</button><button id="aiSaveAnswer" type="button">＋ 存入速查</button></div>
+</div></details>
+
+<details class="card" id="gifDetails"><summary>🎞️ 自訂 GIF 背景</summary><div class="details-body">
+<div class="warn">⚠️ 只准 GIF，上限 8MB，存喺呢部裝置瀏覽器（IndexedDB），唔會上載。版權自己負責，唔好公開派發官方素材。完成工單時 GIF 會爆發放大顯示。</div>
+<div class="btn-row"><button class="secondary" id="gifChooseBtn" type="button">🖼️ 揀自己 GIF</button><button class="secondary danger" id="gifRemoveBtn" type="button">移除 GIF</button></div>
+<input class="hidden" id="gifFile" type="file" accept="image/gif,.gif">
+<img class="gif-preview hidden" id="gifPreview" alt="自訂 GIF 預覽">
+<div class="status" id="gifStatus">未設定 GIF，用緊原創能量背景。</div>
 </div></details>
 
 <details class="card"><summary>📊 統計</summary><div class="details-body" id="statsBody"></div></details>
@@ -182,6 +239,35 @@ function activeNotes(){return state.notes.filter(n=>!n.deleted)}
 function priorityWeight(p){return p==="高"?0:p==="中"?1:2}
 function sortTickets(list){return[...list].sort((a,b)=>{const ad=a.status==="完成"?1:0,bd=b.status==="完成"?1:0;if(ad!==bd)return ad-bd;if(priorityWeight(a.priority)!==priorityWeight(b.priority))return priorityWeight(a.priority)-priorityWeight(b.priority);if(a.followDate!==b.followDate)return a.followDate<b.followDate?-1:1;return b.updatedAt.localeCompare(a.updatedAt)})}
 function computeStats(tickets,today){today=today||todayStr();const week=weekRange(),open=tickets.filter(t=>t.status!=="完成"),due=open.filter(t=>t.followDate<=today),doneToday=tickets.filter(t=>t.status==="完成"&&t.completedAt&&dateStr(t.completedAt)===today),doneWeek=tickets.filter(t=>{if(t.status!=="完成"||!t.completedAt)return false;const d=dateStr(t.completedAt);return d>=week.start&&d<=week.end}),denom=due.length+doneToday.length;return{today:due.length,backlog:open.length,doneToday:doneToday.length,doneWeek:doneWeek.length,progress:denom?Math.round(doneToday.length/denom*100):100}}
+
+const POWER_BASE=1000;
+const PRIORITY_POINTS={"高":300,"中":200,"低":100};
+const CATEGORY_POINTS={"AD/M365":80,"Teams/PowerShell":100,"eClass":70,"WebSAMS":90,"iPad MDM":60,"Desk-side/AV網絡":50,"其他":30};
+const POWER_STAGES=[[50000,"傳說形態"],[20000,"究極形態"],[10000,"超級形態"],[5000,"爆發形態"],[2000,"能量覺醒"],[0,"修煉中"]];
+function ticketPoints(t){return (PRIORITY_POINTS[t.priority]||200)+(CATEGORY_POINTS[t.category]||30)}
+function computePower(tickets){return POWER_BASE+tickets.filter(t=>t.status==="完成").reduce((sum,t)=>sum+ticketPoints(t),0)}
+function powerStage(power){for(const[limit,name]of POWER_STAGES)if(power>=limit)return name;return "修煉中"}
+function nextPowerStage(power){const sorted=[...POWER_STAGES].sort((a,b)=>a[0]-b[0]);for(const[limit,name]of sorted)if(power<limit)return{limit,name};return null}
+function renderPower(tickets){const power=computePower(tickets),stage=powerStage(power),next=nextPowerStage(power);
+document.getElementById("powerNum").textContent=power.toLocaleString("en-US");
+document.getElementById("powerStage").textContent="🔥 "+stage;
+if(next){const prev=[...POWER_STAGES].map(x=>x[0]).filter(x=>x<=power).sort((a,b)=>b-a)[0]||0;
+const pct=Math.max(0,Math.min(100,Math.round((power-prev)/(next.limit-prev)*100)));
+document.getElementById("powerEnergy").style.width=pct+"%";
+document.getElementById("powerNext").textContent="距離「"+next.name+"」仲差 "+(next.limit-power).toLocaleString("en-US")+" 戰鬥力"}
+else{document.getElementById("powerEnergy").style.width="100%";document.getElementById("powerNext").textContent="已達最高階段，繼續保持！"}}
+function burstPower(points){const card=document.getElementById("powerCard");card.classList.remove("burst");void card.offsetWidth;card.classList.add("burst");
+setTimeout(()=>card.classList.remove("burst"),950);showGifBurst();toast("💥 爆氣！戰鬥力 +"+points)}
+let gifObjectUrl=null,gifBurstTimer=null;
+function showGifBurst(){const img=document.getElementById("gifBurst");if(!img||!gifObjectUrl)return;img.classList.remove("hidden","show");void img.offsetWidth;img.classList.add("show");clearTimeout(gifBurstTimer);gifBurstTimer=setTimeout(()=>img.classList.add("hidden"),1650)}
+function gifIdb(){return new Promise((resolve,reject)=>{const req=indexedDB.open("itWorkLogGif",1);req.onupgradeneeded=()=>req.result.createObjectStore("kv");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function gifStore(op,value){const db=await gifIdb();return new Promise((resolve,reject)=>{const tx=db.transaction("kv",op==="get"?"readonly":"readwrite");const store=tx.objectStore("kv");const req=op==="get"?store.get("bg"):op==="set"?store.put(value,"bg"):store.delete("bg");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
+async function validateGifFile(file){if(!file)return"未揀檔案";if(file.size>8*1024*1024)return"GIF 太大，上限 8MB";if(file.size<6)return"檔案太細，唔似 GIF";const head=new Uint8Array(await file.slice(0,6).arrayBuffer());const sig=String.fromCharCode(...head);if(sig!=="GIF87a"&&sig!=="GIF89a")return"只准 GIF 格式（GIF87a／GIF89a）";return""}
+function applyGif(blob){if(gifObjectUrl)URL.revokeObjectURL(gifObjectUrl);gifObjectUrl=URL.createObjectURL(blob);for(const id of["gifBg","gifBurst","gifPreview"]){const el=document.getElementById(id);el.src=gifObjectUrl}document.getElementById("gifBg").classList.remove("hidden");document.getElementById("gifShade").classList.remove("hidden");document.getElementById("gifPreview").classList.remove("hidden");document.body.classList.add("has-gif");document.getElementById("gifStatus").textContent="✅ 已用你嘅 GIF 做背景（"+Math.max(1,Math.round(blob.size/1024))+" KB），完成工單會爆發顯示。"}
+function clearGifUi(){if(gifObjectUrl)URL.revokeObjectURL(gifObjectUrl);gifObjectUrl=null;for(const id of["gifBg","gifBurst","gifPreview"]){const el=document.getElementById(id);el.removeAttribute("src");el.classList.add("hidden")}document.getElementById("gifShade").classList.add("hidden");document.body.classList.remove("has-gif");document.getElementById("gifStatus").textContent="未設定 GIF，用緊原創能量背景。"}
+async function loadGif(){try{const blob=await gifStore("get");if(blob instanceof Blob&&blob.size<=8*1024*1024)applyGif(blob)}catch(e){}}
+async function pickGif(file){const err=await validateGifFile(file);if(err){toast("⚠️ "+err);return}try{await gifStore("set",file);applyGif(file);toast("✅ GIF 背景已儲存")}catch(e){toast("⚠️ 儲存失敗，瀏覽器空間可能不足")}}
+async function removeGif(){try{await gifStore("delete")}catch(e){}clearGifUi();toast("已移除 GIF")}
 function csvCell(v){let s=String(v==null?"":v);if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'}
 function ticketsCsv(tickets){const rows=[["工作範疇","房間／班級","裝置","問題","優先級","狀態","跟進日期","建立時間","完成時間"]];for(const t of sortTickets(tickets))rows.push([t.category,t.room,t.device,t.issue,t.priority,t.status,t.followDate,t.createdAt,t.completedAt||""]);return"\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")}
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
@@ -197,7 +283,7 @@ if(t.status==="待處理")actions.appendChild(btn("▶ 開始","",()=>setStatus(
 if(t.status!=="完成")actions.appendChild(btn("✓ 完成","finish",()=>setStatus(t.id,"完成")));else actions.appendChild(btn("↩ 重開","",()=>setStatus(t.id,"待處理")));
 actions.append(btn("✏️ 編輯","",()=>startEdit(t.id)),btn("刪除","delete",()=>deleteTicket(t.id)));card.appendChild(actions);return card}
 function renderList(container,tickets,emptyText){container.replaceChildren();if(!tickets.length){container.appendChild(el("div","empty",emptyText));return}for(const t of tickets)container.appendChild(ticketCard(t))}
-function renderStats(){const tickets=activeTickets(),s=computeStats(tickets);
+function renderStats(){const tickets=activeTickets(),s=computeStats(tickets);renderPower(tickets);
 document.getElementById("statToday").textContent=s.today;document.getElementById("statBacklog").textContent=s.backlog;
 document.getElementById("statDoneToday").textContent=s.doneToday;document.getElementById("statDoneWeek").textContent=s.doneWeek;
 document.getElementById("todayProgress").style.width=s.progress+"%";document.getElementById("todayProgressText").textContent=s.progress+"%";
@@ -234,15 +320,14 @@ if(!issue){toast("請填問題");document.getElementById("issue").focus();return
 const status=document.getElementById("status").value,followDate=document.getElementById("followDate").value;
 const data={category:CATEGORIES.includes(document.getElementById("category").value)?document.getElementById("category").value:"其他",room:cleanText(document.getElementById("room").value,40),device:cleanText(document.getElementById("device").value,60),issue,priority:selectedPriority,status:STATUSES.includes(status)?status:"待處理",followDate:isDateStr(followDate)?followDate:todayStr()};
 if(editingId){const t=state.tickets.find(x=>x.id===editingId&&!x.deleted);if(!t){resetForm();render();return}
-Object.assign(t,data);t.updatedAt=nowIso();t.completedAt=t.status==="完成"?(t.completedAt||t.updatedAt):null;toast("已儲存修改")}
-else{const ts=nowIso();state.tickets.push({id:uid(),...data,createdAt:ts,updatedAt:ts,completedAt:data.status==="完成"?ts:null,deleted:false});toast("✅ 已記錄")}
-saveState();resetForm();render()}
+const wasDone=t.status==="完成";Object.assign(t,data);t.updatedAt=nowIso();t.completedAt=t.status==="完成"?(t.completedAt||t.updatedAt):null;saveState();resetForm();render();if(t.status==="完成"&&!wasDone)burstPower(ticketPoints(t));else toast("已儲存修改");return}
+else{const ts=nowIso();const nt={id:uid(),...data,createdAt:ts,updatedAt:ts,completedAt:data.status==="完成"?ts:null,deleted:false};state.tickets.push(nt);saveState();resetForm();render();if(nt.status==="完成")burstPower(ticketPoints(nt));else toast("✅ 已記錄")}}
 function startEdit(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;editingId=id;
 document.getElementById("category").value=t.category;renderTemplates();document.getElementById("room").value=t.room;document.getElementById("device").value=t.device;document.getElementById("issue").value=t.issue;
 document.getElementById("status").value=t.status;document.getElementById("followDate").value=t.followDate;setPriority(t.priority);
 document.getElementById("formTitle").textContent="✏️ 編輯工單";document.getElementById("saveTicket").textContent="儲存修改";
 document.getElementById("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
-function setStatus(id,status){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;t.status=status;t.updatedAt=nowIso();t.completedAt=status==="完成"?t.updatedAt:null;saveState();render();toast(status==="完成"?"🎉 完成一單":"已更新")}
+function setStatus(id,status){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;const wasDone=t.status==="完成";t.status=status;t.updatedAt=nowIso();t.completedAt=status==="完成"?t.updatedAt:null;saveState();render();if(status==="完成"&&!wasDone)burstPower(ticketPoints(t));else toast("已更新")}
 function deleteTicket(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t||!confirm("刪除呢張工單？"))return;t.deleted=true;t.updatedAt=nowIso();if(editingId===id)resetForm();saveState();render();toast("已刪除")}
 function saveNote(){const title=cleanText(document.getElementById("noteTitle").value,80),body=cleanText(document.getElementById("noteBody").value,2000);
 if(!title||!body){toast("請填名稱同內容");return}const ts=nowIso();
@@ -392,6 +477,10 @@ document.getElementById("aiSaveAnswer").addEventListener("click",()=>{const body
 if(!body||body==="回答會喺呢度顯示。"||body==="思考中…"||body==="回答失敗。"){toast("未有回答可存");return}
 const q=cleanText(document.getElementById("aiQuestion").value,80)||"本地 AI 回答";const ts=nowIso();
 state.notes.push({id:uid(),cat:"指令",title:q,body,createdAt:ts,updatedAt:ts,deleted:false});saveState();renderNotes();toast("✅ 已存入速查")});
+document.getElementById("gifChooseBtn").addEventListener("click",()=>document.getElementById("gifFile").click());
+document.getElementById("gifFile").addEventListener("change",e=>{pickGif(e.target.files[0]);e.target.value=""});
+document.getElementById("gifRemoveBtn").addEventListener("click",removeGif);
+loadGif();
 resetForm();render()}
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",init);
 </script></body></html>
