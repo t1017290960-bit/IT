@@ -84,33 +84,38 @@ details.card>summary::after{color:#f97316}
 .power-card.burst{animation:burst .9s ease-out}
 @keyframes burst{0%{transform:scale(1)}25%{transform:scale(1.035);box-shadow:0 0 70px rgba(250,204,21,.95)}60%{transform:scale(.995)}100%{transform:scale(1)}}
 @media(max-width:560px){.power-num{font-size:52px}}
-#gifBg{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;object-position:center;opacity:1;z-index:-2;pointer-events:none}
-#gifShade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,18,46,.34),rgba(7,18,46,.16) 42%,rgba(7,18,46,.42))}
+:root{--gif-opacity:.496;--gif-blur:4.2px;--gif-brightness:.594;--gif-saturate:.65;--shade-opacity:.60;--panel-alpha:.744;--power-alpha:.618;--field-alpha:.436;--sub-alpha:.368}
+#gifBg{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;object-position:center;opacity:var(--gif-opacity);filter:blur(var(--gif-blur)) brightness(var(--gif-brightness)) saturate(var(--gif-saturate));transform:scale(1.05);z-index:-2;pointer-events:none}
+#gifShade{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--shade-opacity);background:linear-gradient(180deg,rgba(5,12,34,.92),rgba(5,12,34,.78) 42%,rgba(5,12,34,.95))}
+.hero h1,.hero .date{text-shadow:0 2px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.gif-strength{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:900}
+.gif-strength input[type=range]{flex:1;min-height:44px;accent-color:#f97316;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.gif-strength output{min-width:86px;text-align:right;color:#fde68a}
 /* 毛玻璃：GIF 全屏睇得到，面板半透明，文字白字加陰影保持清晰 */
-.card{background:rgba(13,25,58,.58);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);color:#f4f7ff;border:1px solid rgba(253,186,116,.45);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.card{background:rgba(13,25,58,var(--panel-alpha));backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);color:#f4f7ff;border:1px solid rgba(253,186,116,.45);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22)}
 .card h2,label,.ticket h3,.note h3{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 .meta,.progress-label,.status,.empty{color:#dbeafe}
-input,select,textarea{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.42);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+input,select,textarea{background:rgba(10,18,44,var(--field-alpha));border:1.5px solid rgba(255,255,255,.42);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 input::placeholder,textarea::placeholder{color:rgba(219,234,254,.78)}
 input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.26);border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.28),0 0 18px rgba(249,115,22,.35)}
 select option{color:#172033;background:#fff}
-.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(10px)}
+.stat{background:rgba(10,18,44,var(--sub-alpha));border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(10px)}
 .stat.hot{background:linear-gradient(145deg,rgba(249,115,22,.42),rgba(239,68,68,.30))}
 .stat.good{background:linear-gradient(145deg,rgba(37,99,235,.42),rgba(245,158,11,.30))}
 .stat span{color:#e0eaff}.stat b{text-shadow:0 0 14px rgba(249,115,22,.75)}
-.ticket,.note{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(10px)}
+.ticket,.note{background:rgba(10,18,44,var(--sub-alpha));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(10px)}
 .empty{background:rgba(255,255,255,.10)}
 .chip{background:rgba(249,115,22,.30);color:#fff7ed;border:1px solid rgba(253,186,116,.55);backdrop-filter:blur(8px)}
 .seg button{background:rgba(255,255,255,.16);color:#e0eaff;border:1px solid rgba(255,255,255,.30)}
 .secondary,.actions button{background:rgba(37,99,235,.38);color:#eff6ff;border:1px solid rgba(147,197,253,.55);backdrop-filter:blur(8px)}
 .actions .delete,.danger{background:rgba(239,68,68,.32);color:#fff1f2;border-color:rgba(252,165,165,.55)}
 .warn{background:rgba(245,158,11,.24);color:#fff7ed;border-color:rgba(253,224,71,.55);backdrop-filter:blur(8px)}
-.ai-answer{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.ai-answer{background:rgba(10,18,44,var(--sub-alpha));border-color:rgba(255,255,255,.32);color:#fff}
 .power-card{background:linear-gradient(135deg,rgba(29,78,216,.42),rgba(23,37,84,.38) 48%,rgba(124,45,18,.45));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
-body.has-gif .card{background:rgba(10,20,50,.50)}
-body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,.34),rgba(23,37,84,.30) 48%,rgba(124,45,18,.38))}
+body.has-gif .card{background:rgba(10,20,50,var(--panel-alpha))}
+body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,var(--power-alpha)),rgba(23,37,84,var(--power-alpha)) 48%,rgba(124,45,18,var(--power-alpha)))}
 .gif-preview{width:100%;max-height:240px;object-fit:cover;border-radius:16px;display:block;margin-top:12px;border:2px solid #fdba74}
-#gifBurst{position:fixed;left:50%;top:46%;width:min(76vw,440px);max-height:62vh;object-fit:contain;transform:translate(-50%,-50%) scale(.55);opacity:0;z-index:30;pointer-events:none;border-radius:24px;box-shadow:0 0 80px rgba(250,204,21,.95),0 24px 70px rgba(0,0,0,.55)}
+#gifBurst{filter:none;position:fixed;left:50%;top:46%;width:min(76vw,440px);max-height:62vh;object-fit:contain;transform:translate(-50%,-50%) scale(.55);opacity:0;z-index:30;pointer-events:none;border-radius:24px;box-shadow:0 0 80px rgba(250,204,21,.95),0 24px 70px rgba(0,0,0,.55)}
 #gifBurst.show{animation:gifBurst 1.6s ease-out forwards}
 @keyframes gifBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-2deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(1deg)}35%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-54%) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -199,7 +204,8 @@ body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,.34),r
 <div class="btn-row"><button class="secondary" id="gifChooseBtn" type="button">🖼️ 揀自己 GIF</button><button class="secondary danger" id="gifRemoveBtn" type="button">移除 GIF</button></div>
 <input class="hidden" id="gifFile" type="file" accept="image/gif,.gif">
 <img class="gif-preview hidden" id="gifPreview" alt="自訂 GIF 預覽">
-<div class="status" id="gifStatus">未設定 GIF，用緊原創能量背景。</div>
+<div class="gif-strength"><span>淡</span><input id="gifStrength" type="range" min="0" max="100" step="1" value="30" aria-label="背景強度"><span>濃</span><output id="gifStrengthText" for="gifStrength">淡 · 30%</output></div>
+<div class="status" id="gifStatus">未設定 GIF，用緊原創能量背景。背景強度預設偏淡，文字較清晰；完成爆發顯示不受影響。</div>
 </div></details>
 
 <details class="card"><summary>📊 統計</summary><div class="details-body" id="statsBody"></div></details>
@@ -280,6 +286,23 @@ else{document.getElementById("powerEnergy").style.width="100%";document.getEleme
 function burstPower(points){const card=document.getElementById("powerCard");card.classList.remove("burst");void card.offsetWidth;card.classList.add("burst");
 setTimeout(()=>card.classList.remove("burst"),950);showGifBurst();toast("💥 爆氣！戰鬥力 +"+points)}
 let gifObjectUrl=null,gifBurstTimer=null;
+const GIF_STRENGTH_KEY="itWorkLogGifStrength";
+function gifStrengthLabel(v){return v<40?"淡":v<75?"中":"濃"}
+function applyGifStrength(raw,save=true){let v=Number(raw);if(!Number.isFinite(v))v=30;v=Math.max(0,Math.min(100,Math.round(v)));const t=v/100,r=document.documentElement.style;
+r.setProperty("--gif-opacity",(0.28+0.72*t).toFixed(3));
+r.setProperty("--gif-blur",(6-6*t).toFixed(2)+"px");
+r.setProperty("--gif-brightness",(0.42+0.58*t).toFixed(3));
+r.setProperty("--gif-saturate",(0.50+0.50*t).toFixed(3));
+r.setProperty("--shade-opacity",(0.78-0.60*t).toFixed(3));
+r.setProperty("--panel-alpha",(0.84-0.32*t).toFixed(3));
+r.setProperty("--power-alpha",(0.72-0.34*t).toFixed(3));
+r.setProperty("--field-alpha",(0.52-0.28*t).toFixed(3));
+r.setProperty("--sub-alpha",(0.44-0.24*t).toFixed(3));
+const slider=document.getElementById("gifStrength"),out=document.getElementById("gifStrengthText");
+if(slider)slider.value=String(v);if(out)out.textContent=gifStrengthLabel(v)+" · "+v+"%";
+if(save){try{localStorage.setItem(GIF_STRENGTH_KEY,String(v))}catch(e){}}
+return v}
+function loadGifStrength(){let v=30;try{const saved=localStorage.getItem(GIF_STRENGTH_KEY);if(saved!==null)v=Number(saved)}catch(e){}applyGifStrength(v,false)}
 function showGifBurst(){const img=document.getElementById("gifBurst");if(!img||!gifObjectUrl)return;img.classList.remove("hidden","show");void img.offsetWidth;img.classList.add("show");clearTimeout(gifBurstTimer);gifBurstTimer=setTimeout(()=>img.classList.add("hidden"),1650)}
 function gifIdb(){return new Promise((resolve,reject)=>{const req=indexedDB.open("itWorkLogGif",1);req.onupgradeneeded=()=>req.result.createObjectStore("kv");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function gifStore(op,value){const db=await gifIdb();return new Promise((resolve,reject)=>{const tx=db.transaction("kv",op==="get"?"readonly":"readwrite");const store=tx.objectStore("kv");const req=op==="get"?store.get("bg"):op==="set"?store.put(value,"bg"):store.delete("bg");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
@@ -501,6 +524,8 @@ state.notes.push({id:uid(),cat:"指令",title:q,body,createdAt:ts,updatedAt:ts,d
 document.getElementById("gifChooseBtn").addEventListener("click",()=>document.getElementById("gifFile").click());
 document.getElementById("gifFile").addEventListener("change",e=>{pickGif(e.target.files[0]);e.target.value=""});
 document.getElementById("gifRemoveBtn").addEventListener("click",removeGif);
+document.getElementById("gifStrength").addEventListener("input",e=>applyGifStrength(e.target.value));
+loadGifStrength();
 loadGif();
 resetForm();render()}
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",init);
