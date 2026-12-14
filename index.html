@@ -140,7 +140,7 @@ body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,var(--
 <div class="stat good"><b id="statDoneToday">0</b><span>今日完成</span></div>
 <div class="stat good"><b id="statDoneWeek">0</b><span>本週完成</span></div></div>
 <div class="progress"><i id="todayProgress"></i></div>
-<div class="progress-label"><span>🔥 今日能量</span><span id="todayProgressText">0%</span></div></section>
+<div class="progress-label"><span>🔥 今日能量</span><span id="todayProgressText">0%</span></div><div class="warn hidden" id="overdueAlert"></div></section>
 
 <section class="card"><h2 id="formTitle">⚡ 快速記錄</h2>
 <div class="grid">
@@ -155,7 +155,7 @@ body.has-gif .power-card{background:linear-gradient(135deg,rgba(29,78,216,var(--
 <button type="button" data-priority="中" aria-pressed="true">🟠 中</button>
 <button type="button" data-priority="低" aria-pressed="false">🟢 低</button></div></div>
 <div class="field"><label for="status">狀態</label><select id="status"><option>待處理</option><option>處理中</option><option>完成</option></select></div>
-<div class="field"><label for="followDate">跟進日期</label><input id="followDate" type="date"></div></div>
+<div class="field"><label for="followDate">跟進日期</label><input id="followDate" type="date"></div><div class="field full"><label for="solution">處理方法／結果（可後補）</label><input id="solution" maxlength="300" placeholder="例如：重插 HDMI 線後恢復" autocomplete="off"></div></div>
 <button class="primary" id="saveTicket" type="button">＋ 記錄工單</button>
 <button class="secondary hidden" id="cancelEdit" type="button" style="width:100%;margin-top:9px">取消編輯</button>
 <div class="warn">⚠️ 唔好記錄學生敏感資料、密碼。</div></section>
@@ -256,7 +256,7 @@ function isDateStr(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))ret
 function weekRange(){const d=new Date();d.setHours(0,0,0,0);const start=new Date(d);start.setDate(d.getDate()-((d.getDay()+6)%7));const end=new Date(start);end.setDate(start.getDate()+6);return{start:dateStr(start),end:dateStr(end)}}
 function cleanText(v,max){return typeof v==="string"?v.trim().slice(0,max):""}
 function cleanIso(v){if(typeof v!=="string")return null;const d=new Date(v);return Number.isNaN(d.getTime())?null:d.toISOString()}
-function sanitizeTicket(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;const issue=cleanText(raw.issue,160);if(!issue)return null;const status=STATUSES.includes(raw.status)?raw.status:"待處理";const createdAt=cleanIso(raw.createdAt)||nowIso();return{id:cleanText(raw.id,80)||uid(),category:CATEGORIES.includes(raw.category)?raw.category:"其他",room:cleanText(raw.room,40),device:cleanText(raw.device,60),issue,priority:PRIORITIES.includes(raw.priority)?raw.priority:"中",status,followDate:isDateStr(raw.followDate)?raw.followDate:todayStr(),createdAt,updatedAt:cleanIso(raw.updatedAt)||createdAt,completedAt:status==="完成"?(cleanIso(raw.completedAt)||createdAt):null,deleted:raw.deleted===true}}
+function sanitizeTicket(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;const issue=cleanText(raw.issue,160);if(!issue)return null;const status=STATUSES.includes(raw.status)?raw.status:"待處理";const createdAt=cleanIso(raw.createdAt)||nowIso();return{id:cleanText(raw.id,80)||uid(),category:CATEGORIES.includes(raw.category)?raw.category:"其他",room:cleanText(raw.room,40),device:cleanText(raw.device,60),issue,solution:cleanText(raw.solution,300),priority:PRIORITIES.includes(raw.priority)?raw.priority:"中",status,followDate:isDateStr(raw.followDate)?raw.followDate:todayStr(),createdAt,updatedAt:cleanIso(raw.updatedAt)||createdAt,completedAt:status==="完成"?(cleanIso(raw.completedAt)||createdAt):null,deleted:raw.deleted===true}}
 function sanitizeNote(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;const title=cleanText(raw.title,80),body=cleanText(raw.body,2000);if(!title||!body)return null;const createdAt=cleanIso(raw.createdAt)||nowIso();return{id:cleanText(raw.id,80)||uid(),cat:NOTE_CATS.includes(raw.cat)?raw.cat:"其他",title,body,createdAt,updatedAt:cleanIso(raw.updatedAt)||createdAt,deleted:raw.deleted===true}}
 function sanitizeState(raw){if(!raw||typeof raw!=="object"||Array.isArray(raw))throw new Error("格式錯誤");if(raw.app!==undefined&&raw.app!=="it-work-log")throw new Error("唔係 IT 工作記錄備份");const tr=Array.isArray(raw.tickets)?raw.tickets:[],nr=Array.isArray(raw.notes)?raw.notes:[];if(tr.length>5000||nr.length>2000)throw new Error("紀錄太多");const tickets=[],notes=[],seen=new Set();for(const x of tr){const t=sanitizeTicket(x);if(t&&!seen.has("t:"+t.id)){seen.add("t:"+t.id);tickets.push(t)}}for(const x of nr){const n=sanitizeNote(x);if(n&&!seen.has("n:"+n.id)){seen.add("n:"+n.id);notes.push(n)}}return{tickets,notes}}
 function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?sanitizeState(JSON.parse(raw)):{tickets:[],notes:[]}}catch(e){return{tickets:[],notes:[]}}}
@@ -313,24 +313,27 @@ async function loadGif(){try{const blob=await gifStore("get");if(blob instanceof
 async function pickGif(file){const err=await validateGifFile(file);if(err){toast("⚠️ "+err);return}try{await gifStore("set",file);applyGif(file);toast("✅ GIF 背景已儲存")}catch(e){toast("⚠️ 儲存失敗，瀏覽器空間可能不足")}}
 async function removeGif(){try{await gifStore("delete")}catch(e){}clearGifUi();toast("已移除 GIF")}
 function csvCell(v){let s=String(v==null?"":v);if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'}
-function ticketsCsv(tickets){const rows=[["工作範疇","房間／班級","裝置","問題","優先級","狀態","跟進日期","建立時間","完成時間"]];for(const t of sortTickets(tickets))rows.push([t.category,t.room,t.device,t.issue,t.priority,t.status,t.followDate,t.createdAt,t.completedAt||""]);return"\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")}
+function ticketsCsv(tickets){const rows=[["工作範疇","房間／班級","裝置","問題","處理方法／結果","優先級","狀態","跟進日期","建立時間","完成時間","處理時長"]];for(const t of sortTickets(tickets))rows.push([t.category,t.room,t.device,t.issue,t.solution||"",t.priority,t.status,t.followDate,t.createdAt,t.completedAt||"",durationText(t)]);return"\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")}
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._timer);toast._timer=setTimeout(()=>t.classList.remove("show"),2200)}
 function priorityClass(p){return p==="高"?"p-high":p==="中"?"p-mid":"p-low"}
 function statusClass(s){return s==="完成"?"s-done":s==="處理中"?"s-doing":"s-pending"}
+function durationText(t){if(!t.completedAt||!t.createdAt)return"";const ms=new Date(t.completedAt)-new Date(t.createdAt);if(!Number.isFinite(ms)||ms<0)return"";const mins=Math.round(ms/60000);if(mins<60)return mins+" 分鐘";const hrs=Math.floor(mins/60);if(hrs<24)return hrs+" 小時 "+(mins%60)+" 分鐘";return Math.floor(hrs/24)+" 日 "+(hrs%24)+" 小時"}
+function isOverdue(t){return t.status!=="完成"&&t.followDate<todayStr()}
+function reportText(kind){const tickets=activeTickets(),today=todayStr(),week=weekRange();const done=tickets.filter(t=>t.status==="完成"&&t.completedAt&&(kind==="daily"?dateStr(t.completedAt)===today:(dateStr(t.completedAt)>=week.start&&dateStr(t.completedAt)<=week.end)));const open=tickets.filter(t=>t.status!=="完成");const overdue=open.filter(isOverdue);const title=kind==="daily"?"IT 工作日報 "+today:"IT 工作週報 "+week.start+" 至 "+week.end;const lines=[title,"完成："+done.length+"｜未完成："+open.length+"｜逾期："+overdue.length,"","【已完成】"];if(done.length)for(const t of sortTickets(done))lines.push("- ["+t.category+"] "+[t.room,t.device,t.issue].filter(Boolean).join(" · ")+(t.solution?"｜處理："+t.solution:"")+(durationText(t)?"｜時長："+durationText(t):""));else lines.push("- 無");lines.push("","【跟進／逾期】");const follow=sortTickets(open.filter(t=>t.followDate<=today));if(follow.length)for(const t of follow)lines.push("- "+(isOverdue(t)?"⚠️逾期 ":"")+"["+t.category+"] "+[t.room,t.device,t.issue].filter(Boolean).join(" · ")+"｜"+t.status+"｜跟進 "+t.followDate);else lines.push("- 無");return lines.join("\n")}
 function ticketCard(t){const card=el("article","ticket"+(t.status==="完成"?" done":"")),top=el("div","ticket-top"),left=el("div");
-left.appendChild(el("h3","",t.issue));left.appendChild(el("div","meta",[t.category,t.room,t.device,"跟進 "+t.followDate].filter(Boolean).join(" · ")));
-const pills=el("div","pills");pills.append(el("span","pill "+priorityClass(t.priority),t.priority),el("span","pill "+statusClass(t.status),t.status));
+left.appendChild(el("h3","",t.issue));left.appendChild(el("div","meta",[t.category,t.room,t.device,"跟進 "+t.followDate].filter(Boolean).join(" · ")));if(t.solution)left.appendChild(el("div","meta","✅ 處理："+t.solution));if(t.completedAt)left.appendChild(el("div","meta","完成 "+new Date(t.completedAt).toLocaleString("zh-HK")+(durationText(t)?" · 時長 "+durationText(t):"")));
+const pills=el("div","pills");pills.append(el("span","pill "+priorityClass(t.priority),t.priority),el("span","pill "+statusClass(t.status),t.status));if(isOverdue(t))pills.appendChild(el("span","pill p-high","⚠️ 逾期"));
 top.append(left,pills);card.appendChild(top);const actions=el("div","actions");
 function btn(label,cls,fn){const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b}
 if(t.status==="待處理")actions.appendChild(btn("▶ 開始","",()=>setStatus(t.id,"處理中")));
 if(t.status!=="完成")actions.appendChild(btn("✓ 完成","finish",()=>setStatus(t.id,"完成")));else actions.appendChild(btn("↩ 重開","",()=>setStatus(t.id,"待處理")));
-actions.append(btn("✏️ 編輯","",()=>startEdit(t.id)),btn("刪除","delete",()=>deleteTicket(t.id)));card.appendChild(actions);return card}
+actions.append(btn("✏️ 編輯","",()=>startEdit(t.id)),btn("⧉ 複製","",()=>duplicateTicket(t.id)),btn("刪除","delete",()=>deleteTicket(t.id)));card.appendChild(actions);return card}
 function renderList(container,tickets,emptyText){container.replaceChildren();if(!tickets.length){container.appendChild(el("div","empty",emptyText));return}for(const t of tickets)container.appendChild(ticketCard(t))}
 function renderStats(){const tickets=activeTickets(),s=computeStats(tickets);renderPower(tickets);
 document.getElementById("statToday").textContent=s.today;document.getElementById("statBacklog").textContent=s.backlog;
 document.getElementById("statDoneToday").textContent=s.doneToday;document.getElementById("statDoneWeek").textContent=s.doneWeek;
-document.getElementById("todayProgress").style.width=s.progress+"%";document.getElementById("todayProgressText").textContent=s.progress+"%";
+const overdueCount=tickets.filter(isOverdue).length,oa=document.getElementById("overdueAlert");oa.textContent=overdueCount?"⚠️ 有 "+overdueCount+" 張逾期工單，請優先跟進。":"";oa.classList.toggle("hidden",!overdueCount);document.getElementById("todayProgress").style.width=s.progress+"%";document.getElementById("todayProgressText").textContent=s.progress+"%";
 const body=document.getElementById("statsBody");body.replaceChildren();
 const groups=[["待處理",tickets.filter(t=>t.status==="待處理").length],["處理中",tickets.filter(t=>t.status==="處理中").length],["完成",tickets.filter(t=>t.status==="完成").length],["高優先",tickets.filter(t=>t.status!=="完成"&&t.priority==="高").length],["逾期",tickets.filter(t=>t.status!=="完成"&&t.followDate<todayStr()).length]];
 const max=Math.max(1,...groups.map(g=>g[1]));
@@ -339,11 +342,15 @@ body.appendChild(el("h2","","按工作範疇"));
 const catGroups=CATEGORIES.map(c=>[c,tickets.filter(t=>t.category===c).length]).filter(g=>g[1]>0);
 const catMax=Math.max(1,...catGroups.map(g=>g[1]));
 if(!catGroups.length)body.appendChild(el("div","empty","未有工單"));
-for(const[label,count]of catGroups){const row=el("div","bar-row");row.appendChild(el("span","",label));const bar=el("div","bar"),fill=el("i");fill.style.width=Math.round(count/catMax*100)+"%";bar.appendChild(fill);row.append(bar,el("span","",String(count)));body.appendChild(row)}}
+for(const[label,count]of catGroups){const row=el("div","bar-row");row.appendChild(el("span","",label));const bar=el("div","bar"),fill=el("i");fill.style.width=Math.round(count/catMax*100)+"%";bar.appendChild(fill);row.append(bar,el("span","",String(count)));body.appendChild(row)}
+body.appendChild(el("h2","","日報／週報"));const rrow=el("div","btn-row");
+for(const[label,kind]of[["📋 複製日報","daily"],["📋 複製週報","weekly"]]){const b=el("button","secondary",label);b.type="button";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(reportText(kind));toast("已複製報告")}catch(e){toast("複製失敗，請手動選取")}});rrow.appendChild(b)}
+const pb=el("button","secondary","🖨️ 列印報告");pb.type="button";pb.addEventListener("click",()=>{const w=window.open("","_blank");if(!w){toast("瀏覽器擋咗列印視窗");return}const pre=w.document.createElement("pre");pre.textContent=reportText("weekly");pre.style.cssText="font-family:sans-serif;white-space:pre-wrap;line-height:1.6;padding:24px";w.document.title="IT 工作週報";w.document.body.appendChild(pre);w.focus();w.print()});rrow.appendChild(pb);body.appendChild(rrow)}
 function renderTickets(){const tickets=activeTickets(),today=todayStr();
 renderList(document.getElementById("todayList"),sortTickets(tickets.filter(t=>t.status!=="完成"&&t.followDate<=today)),"🎉 今日清晒");
 const q=document.getElementById("search").value.trim().toLowerCase(),fs=document.getElementById("filterStatus").value,fp=document.getElementById("filterPriority").value,fc=document.getElementById("filterCategory").value;
-renderList(document.getElementById("allList"),sortTickets(tickets.filter(t=>(!fs||t.status===fs)&&(!fp||t.priority===fp)&&(!fc||t.category===fc)&&(!q||(t.category+" "+t.room+" "+t.device+" "+t.issue).toLowerCase().includes(q)))),"冇工單")}
+const filtered=sortTickets(tickets.filter(t=>(!fs||t.status===fs)&&(!fp||t.priority===fp)&&(!fc||t.category===fc)&&(!q||(t.category+" "+t.room+" "+t.device+" "+t.issue).toLowerCase().includes(q))));
+renderList(document.getElementById("allList"),filtered,tickets.length?"⚠️ 有工單，但俾搜尋／範疇／優先級／狀態篩選遮住咗，請改返全部或者清除搜尋":"未有工單，填上面快速記錄加入第一張")}
 function renderNotes(){const q=document.getElementById("noteSearch").value.trim().toLowerCase();
 const notes=activeNotes().filter(n=>!q||(n.cat+" "+n.title+" "+n.body).toLowerCase().includes(q)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
 const list=document.getElementById("noteList");list.replaceChildren();
@@ -355,22 +362,24 @@ del.addEventListener("click",()=>{if(!confirm("刪除呢項速查？"))return;n.
 actions.append(copy,del);card.appendChild(actions);list.appendChild(card)}}
 function render(){renderStats();renderTickets();renderNotes()}
 function setPriority(p){selectedPriority=p;document.querySelectorAll("#prioritySeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.priority===p?"true":"false"))}
-function resetForm(){editingId=null;document.getElementById("category").value="Desk-side/AV網絡";renderTemplates();document.getElementById("room").value="";document.getElementById("device").value="";document.getElementById("issue").value="";
+function resetForm(){editingId=null;document.getElementById("category").value="Desk-side/AV網絡";renderTemplates();document.getElementById("room").value="";document.getElementById("device").value="";document.getElementById("issue").value="";document.getElementById("solution").value="";
 document.getElementById("status").value="待處理";document.getElementById("followDate").value=todayStr();setPriority("中");
 document.getElementById("formTitle").textContent="⚡ 快速記錄";document.getElementById("saveTicket").textContent="＋ 記錄工單";
 document.getElementById("cancelEdit").classList.add("hidden")}
+function resetFilters(){document.getElementById("search").value="";document.getElementById("filterStatus").value="";document.getElementById("filterPriority").value="";document.getElementById("filterCategory").value=""}
 function saveTicket(){const issue=cleanText(document.getElementById("issue").value,160);
 if(!issue){toast("請填問題");document.getElementById("issue").focus();return}
 const status=document.getElementById("status").value,followDate=document.getElementById("followDate").value;
-const data={category:CATEGORIES.includes(document.getElementById("category").value)?document.getElementById("category").value:"其他",room:cleanText(document.getElementById("room").value,40),device:cleanText(document.getElementById("device").value,60),issue,priority:selectedPriority,status:STATUSES.includes(status)?status:"待處理",followDate:isDateStr(followDate)?followDate:todayStr()};
+const data={category:CATEGORIES.includes(document.getElementById("category").value)?document.getElementById("category").value:"其他",room:cleanText(document.getElementById("room").value,40),device:cleanText(document.getElementById("device").value,60),issue,solution:cleanText(document.getElementById("solution").value,300),priority:selectedPriority,status:STATUSES.includes(status)?status:"待處理",followDate:isDateStr(followDate)?followDate:todayStr()};
 if(editingId){const t=state.tickets.find(x=>x.id===editingId&&!x.deleted);if(!t){resetForm();render();return}
-const wasDone=t.status==="完成";Object.assign(t,data);t.updatedAt=nowIso();t.completedAt=t.status==="完成"?(t.completedAt||t.updatedAt):null;saveState();resetForm();render();if(t.status==="完成"&&!wasDone)burstPower(ticketPoints(t));else toast("已儲存修改");return}
-else{const ts=nowIso();const nt={id:uid(),...data,createdAt:ts,updatedAt:ts,completedAt:data.status==="完成"?ts:null,deleted:false};state.tickets.push(nt);saveState();resetForm();render();if(nt.status==="完成")burstPower(ticketPoints(nt));else toast("✅ 已記錄")}}
+const wasDone=t.status==="完成";Object.assign(t,data);t.updatedAt=nowIso();t.completedAt=t.status==="完成"?(t.completedAt||t.updatedAt):null;saveState();resetForm();resetFilters();render();if(t.status==="完成"&&!wasDone)burstPower(ticketPoints(t));else toast("已儲存修改");return}
+else{const ts=nowIso();const nt={id:uid(),...data,createdAt:ts,updatedAt:ts,completedAt:data.status==="完成"?ts:null,deleted:false};state.tickets.push(nt);saveState();resetForm();resetFilters();render();if(nt.status==="完成")burstPower(ticketPoints(nt));else toast("✅ 已記錄")}}
 function startEdit(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;editingId=id;
-document.getElementById("category").value=t.category;renderTemplates();document.getElementById("room").value=t.room;document.getElementById("device").value=t.device;document.getElementById("issue").value=t.issue;
+document.getElementById("category").value=t.category;renderTemplates();document.getElementById("room").value=t.room;document.getElementById("device").value=t.device;document.getElementById("issue").value=t.issue;document.getElementById("solution").value=t.solution||"";
 document.getElementById("status").value=t.status;document.getElementById("followDate").value=t.followDate;setPriority(t.priority);
 document.getElementById("formTitle").textContent="✏️ 編輯工單";document.getElementById("saveTicket").textContent="儲存修改";
 document.getElementById("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function duplicateTicket(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;const ts=nowIso();state.tickets.push({...t,id:uid(),status:"待處理",solution:"",followDate:todayStr(),createdAt:ts,updatedAt:ts,completedAt:null,deleted:false});saveState();resetFilters();render();toast("✅ 已複製工單")}
 function setStatus(id,status){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t)return;const wasDone=t.status==="完成";t.status=status;t.updatedAt=nowIso();t.completedAt=status==="完成"?t.updatedAt:null;saveState();render();if(status==="完成"&&!wasDone)burstPower(ticketPoints(t));else toast("已更新")}
 function deleteTicket(id){const t=state.tickets.find(x=>x.id===id&&!x.deleted);if(!t||!confirm("刪除呢張工單？"))return;t.deleted=true;t.updatedAt=nowIso();if(editingId===id)resetForm();saveState();render();toast("已刪除")}
 function saveNote(){const title=cleanText(document.getElementById("noteTitle").value,80),body=cleanText(document.getElementById("noteBody").value,2000);
@@ -493,6 +502,7 @@ document.getElementById("sqlText").textContent=SUPABASE_SQL;document.querySelect
 document.getElementById("saveTicket").addEventListener("click",saveTicket);
 document.getElementById("cancelEdit").addEventListener("click",resetForm);
 document.getElementById("issue").addEventListener("keydown",e=>{if(e.key==="Enter")saveTicket()});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();saveTicket()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const d=document.getElementById("search").closest("details");if(d)d.open=true;document.getElementById("search").focus()}});
 ["search","filterStatus","filterPriority","filterCategory"].forEach(id=>{document.getElementById(id).addEventListener("input",renderTickets);document.getElementById(id).addEventListener("change",renderTickets)});
 document.getElementById("saveNote").addEventListener("click",saveNote);
 document.getElementById("noteSearch").addEventListener("input",renderNotes);
